@@ -116,7 +116,7 @@ test('nine previews fit the canvas and expose their real flows', async ({ page }
   );
   await openSample(page, 'docs');
   await frame.getByLabel('Find a chapter').fill('preview');
-  await frame.getByRole('button', { name: 'Build a preview', exact: true }).click();
+  await frame.getByRole('button', { name: /Build a preview/ }).click();
   await frame.getByRole('button', { name: 'Finish guide' }).click();
   await checkText(frame, 'Guide complete.');
   await openSample(page, 'booking');
