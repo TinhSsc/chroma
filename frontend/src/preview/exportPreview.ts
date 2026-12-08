@@ -6,9 +6,10 @@ import {
   googleFontStylesheet,
   previewFontFamily,
   type Theme,
+  themeShareUrl,
 } from '@/theme/theme';
 
-export type ExportFormat = 'png' | 'css' | 'skill' | 'html' | 'copy';
+export type ExportFormat = 'png' | 'css' | 'skill' | 'html' | 'copy' | 'share';
 
 type PaintProperty = 'background-color' | 'border-color' | 'color';
 
@@ -226,6 +227,8 @@ export async function exportPreview(
   switch (format) {
     case 'copy':
       return navigator.clipboard.writeText(previewDetails(data, t));
+    case 'share':
+      return navigator.clipboard.writeText(themeShareUrl(window.location.href, data.theme));
     case 'css':
       return download(
         `${data.filename}.css`,

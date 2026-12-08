@@ -2,12 +2,21 @@ import { useId, useRef, useState } from 'react';
 import { PlusIcon } from '@/components/lucide-animated/plus';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { useI18n } from '@/i18n/I18nProvider';
+import { CUSTOM_FONT_NAME } from '@/theme/theme';
 import { type ExportFormat, exportPreview, type PreviewExport } from './exportPreview';
 
 const DONATE_URL = 'https://ko-fi.com/toancao';
 const SOURCE_URL = 'https://github.com/TinhSsc/chroma';
 
-type ExportStatus = 'preparing' | 'downloaded' | 'copied' | 'copyFailed' | 'exportFailed';
+type ExportStatus =
+  | 'preparing'
+  | 'downloaded'
+  | 'copied'
+  | 'linkCopied'
+  | 'linkCopiedWithDefaultFont'
+  | 'copyFailed'
+  | 'shareFailed'
+  | 'exportFailed';
 
 export function PreviewActions({
   getPreview,
@@ -29,6 +38,7 @@ export function PreviewActions({
     ['skill', labels.skill],
     ['html', labels.html],
     ['copy', labels.copy],
+    ['share', labels.share],
   ] as const;
 
   function showDialog(dialog: HTMLDialogElement | null) {
@@ -49,9 +59,17 @@ export function PreviewActions({
       const preview = getPreview();
       if (!preview) throw new Error('Preview unavailable');
       await exportPreview(format, preview.data, t, preview.page);
-      setStatus(format === 'copy' ? 'copied' : 'downloaded');
+      if (format === 'share') {
+        setStatus(
+          preview.data.theme.font === CUSTOM_FONT_NAME ? 'linkCopiedWithDefaultFont' : 'linkCopied',
+        );
+      } else {
+        setStatus(format === 'copy' ? 'copied' : 'downloaded');
+      }
     } catch {
-      setStatus(format === 'copy' ? 'copyFailed' : 'exportFailed');
+      setStatus(
+        format === 'share' ? 'shareFailed' : format === 'copy' ? 'copyFailed' : 'exportFailed',
+      );
     } finally {
       busy.current = false;
     }

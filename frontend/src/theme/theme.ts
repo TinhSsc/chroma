@@ -137,6 +137,16 @@ export function themeFromUrl(search: string): Theme | null {
   };
 }
 
+export function themeShareUrl(currentUrl: string, theme: Theme): string {
+  const url = new URL(currentUrl);
+  url.hash = '';
+  url.search = new URLSearchParams({
+    colors: theme.colors.map(({ hex }) => hex.replace(/^#/, '')).join(','),
+    font: theme.font === CUSTOM_FONT_NAME ? DEFAULT_FONT : theme.font,
+  }).toString();
+  return url.href;
+}
+
 export function loadSavedTheme(): Theme | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);

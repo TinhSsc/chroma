@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { en } from '@/i18n/dictionaries/en';
 import { vi } from '@/i18n/dictionaries/vi';
+import { CUSTOM_FONT_NAME, DEFAULT_FONT, themeFromUrl, themeShareUrl } from '@/theme/theme';
 import { type PreviewExport, previewCss, previewDetails, previewSkill } from './exportPreview';
 
 const preview: PreviewExport = {
@@ -21,6 +22,22 @@ const preview: PreviewExport = {
 };
 
 describe('preview export text', () => {
+  it('shares the current color order and font using the existing URL reader', () => {
+    const url = new URL(themeShareUrl('https://example.test/chroma/?old=value#top', preview.theme));
+    const restored = themeFromUrl(url.search);
+    expect(url.pathname).toBe('/chroma/');
+    expect(url.searchParams.has('old')).toBe(false);
+    expect(restored?.colors.map(({ hex }) => hex)).toEqual(['#0077aa', '#ffffff']);
+    expect(restored?.font).toBe('JetBrains Mono');
+  });
+
+  it('uses the default font when sharing a locally uploaded font', () => {
+    const url = new URL(
+      themeShareUrl('https://example.test/', { ...preview.theme, font: CUSTOM_FONT_NAME }),
+    );
+    expect(themeFromUrl(url.search)?.font).toBe(DEFAULT_FONT);
+  });
+
   it('keeps palette order and the visible region overrides', () => {
     expect(previewCss(preview)).toContain(
       '--chroma-color-1: #0077AA;\n  --chroma-color-2: #FFFFFF;',
