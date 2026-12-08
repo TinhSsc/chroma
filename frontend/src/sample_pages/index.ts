@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 
+import type { Dict } from '@/i18n/dictionaries/en';
 import type { Theme } from '@/theme/theme';
 import { Booking, BookingDetails, BookingForm } from './Booking';
 import { Dashboard, InvoiceTable, RevenueChart } from './Dashboard';
@@ -21,13 +22,13 @@ import { SHOWCASE_PARTS, Showcase } from './showcase/Showcase';
 
 export interface SamplePart {
   id: string;
-  name: string;
+  labelKey: keyof Dict['sections'];
   Component: ComponentType<{ theme: Theme }>;
 }
 
 export interface SamplePage {
   id: string;
-  name: string;
+  labelKey: keyof Dict['samples'];
   Component: ComponentType<{ theme: Theme }>;
   parts: SamplePart[];
 }
@@ -35,77 +36,77 @@ export interface SamplePage {
 export const SAMPLE_PAGES: SamplePage[] = [
   {
     id: 'sample_1',
-    name: 'Landing · Ritual',
+    labelKey: 'sample_1',
     Component: Sample1,
     parts: [
-      { id: 'dau', name: 'Header', Component: HeaderSection },
-      { id: 'hero', name: 'Hero', Component: HeroSection },
-      { id: 'noi-dung', name: 'Content', Component: ContentSection },
-      { id: 'cuoi', name: 'Footer', Component: FooterSection },
+      { id: 'dau', labelKey: 'dau', Component: HeaderSection },
+      { id: 'hero', labelKey: 'hero', Component: HeroSection },
+      { id: 'noi-dung', labelKey: 'noi-dung', Component: ContentSection },
+      { id: 'cuoi', labelKey: 'cuoi', Component: FooterSection },
     ],
   },
   {
     id: 'sample_2',
-    name: 'Blog · Fieldnotes',
+    labelKey: 'sample_2',
     Component: Sample2,
     parts: [
-      { id: 'tieu-de', name: 'Article hero', Component: ArticleHeroSection },
-      { id: 'bai-viet', name: 'Article body', Component: ArticleBodySection },
-      { id: 'the-lien-quan', name: 'Related stories', Component: RelatedStoriesSection },
-      { id: 'chan-blog', name: 'Footer', Component: BlogFooterSection },
+      { id: 'tieu-de', labelKey: 'tieu-de', Component: ArticleHeroSection },
+      { id: 'bai-viet', labelKey: 'bai-viet', Component: ArticleBodySection },
+      { id: 'the-lien-quan', labelKey: 'the-lien-quan', Component: RelatedStoriesSection },
+      { id: 'chan-blog', labelKey: 'chan-blog', Component: BlogFooterSection },
     ],
   },
   {
     id: 'dashboard',
-    name: 'Dashboard · Ledger',
+    labelKey: 'dashboard',
     Component: Dashboard,
     parts: [
-      { id: 'revenue', name: 'Revenue chart', Component: RevenueChart },
-      { id: 'invoices', name: 'Invoices', Component: InvoiceTable },
+      { id: 'revenue', labelKey: 'revenue', Component: RevenueChart },
+      { id: 'invoices', labelKey: 'invoices', Component: InvoiceTable },
     ],
   },
   {
     id: 'store',
-    name: 'Store · Clay & Current',
+    labelKey: 'store',
     Component: Store,
     parts: [
-      { id: 'catalog', name: 'Product catalog', Component: ProductCatalog },
-      { id: 'cart', name: 'Cart', Component: Cart },
+      { id: 'catalog', labelKey: 'catalog', Component: ProductCatalog },
+      { id: 'cart', labelKey: 'cart', Component: Cart },
     ],
   },
   {
     id: 'portfolio',
-    name: 'Portfolio · Form Office',
+    labelKey: 'portfolio',
     Component: Portfolio,
     parts: [
-      { id: 'projects', name: 'Project gallery', Component: ProjectGallery },
-      { id: 'services', name: 'Studio services', Component: StudioServices },
+      { id: 'projects', labelKey: 'projects', Component: ProjectGallery },
+      { id: 'services', labelKey: 'services', Component: StudioServices },
     ],
   },
   {
     id: 'docs',
-    name: 'Docs · Beacon',
+    labelKey: 'docs',
     Component: Docs,
-    parts: [{ id: 'guide', name: 'Guide article', Component: GuideArticle }],
+    parts: [{ id: 'guide', labelKey: 'guide', Component: GuideArticle }],
   },
   {
     id: 'booking',
-    name: 'Booking · Open Kiln',
+    labelKey: 'booking',
     Component: Booking,
     parts: [
-      { id: 'details', name: 'Workshop details', Component: BookingDetails },
-      { id: 'reserve', name: 'Reservation', Component: BookingForm },
+      { id: 'details', labelKey: 'details', Component: BookingDetails },
+      { id: 'reserve', labelKey: 'reserve', Component: BookingForm },
     ],
   },
   {
     id: 'inbox',
-    name: 'Inbox · Studio',
+    labelKey: 'inbox',
     Component: Inbox,
-    parts: [{ id: 'messages', name: 'Messages', Component: InboxWorkspace }],
+    parts: [{ id: 'messages', labelKey: 'messages', Component: InboxWorkspace }],
   },
   {
     id: 'showcase',
-    name: 'Mẫu UI',
+    labelKey: 'showcase',
     Component: Showcase,
     parts: SHOWCASE_PARTS,
   },

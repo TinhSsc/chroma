@@ -139,7 +139,7 @@ const parts = [
 ] as const;
 export const SHOWCASE_PARTS = groups.map((group, index) => ({
   id: group.id,
-  name: group.label,
+  labelKey: group.id,
   Component: parts[index],
 }));
 export function Showcase({
@@ -152,7 +152,7 @@ export function Showcase({
       <Region as="header" theme={theme} region="Showcase:header" tone="ink" className="demo-pad">
         <h1>
           <PaintText theme={theme} region="Showcase:header:title">
-            Mẫu UI
+            UI Showcase
           </PaintText>
         </h1>
         <p>Try each component or compare one state across the entire palette.</p>

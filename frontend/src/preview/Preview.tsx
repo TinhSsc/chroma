@@ -181,7 +181,7 @@ export function Preview({
         >
           {sample.parts.map((part) => (
             <option key={part.id} value={part.id}>
-              {part.name}
+              {t.sections[part.labelKey]}
             </option>
           ))}
         </select>
@@ -229,7 +229,7 @@ export function Preview({
           >
             {SAMPLE_PAGES.map((page) => (
               <option key={page.id} value={page.id}>
-                {page.name}
+                {t.samples[page.labelKey]}
               </option>
             ))}
           </select>
@@ -342,8 +342,8 @@ export function Preview({
                 mode === 'section' ? section.id : 'full',
                 device.id,
               ].join('-'),
-              sample: sample.name,
-              view: mode === 'section' ? section.name : t.preview.fullPage,
+              sample: t.samples[sample.labelKey],
+              view: mode === 'section' ? t.sections[section.labelKey] : t.preview.fullPage,
               device: t.preview[device.id],
               width: device.width,
               locale,

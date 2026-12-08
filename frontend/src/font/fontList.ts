@@ -1,5 +1,5 @@
-// Tự sinh từ google-webfonts-helper API (bản sao catalog Google Fonts) ngày 08/12/2026.
-// Font tải từ Google Fonts khi người dùng chọn; Thêm font ngoài Google Fonts đã tra giấy phép bằng chức năng tải file lên.
+// Generated from the google-webfonts-helper API (a copy of the Google Fonts catalog) on 2026-12-08.
+// Fonts load from Google Fonts when the user picks one; non-Google Fonts are only added after a license check via the file-upload feature.
 export const FONT_LIST: string[] = [
   'ABeeZee',
   'Abel',

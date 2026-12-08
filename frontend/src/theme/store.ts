@@ -69,7 +69,7 @@ export const useThemeStore = create<ThemeStore>()((set) => ({
       customFontFile = file;
       set({ font: CUSTOM_FONT_NAME });
     } catch (error) {
-      console.error('Khong tai duoc file font:', error);
+      console.error('Could not load the font file:', error);
     }
   },
   resetToDefault: () => set({ ...DEFAULT_THEME }),

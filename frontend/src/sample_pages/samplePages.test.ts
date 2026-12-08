@@ -33,8 +33,8 @@ describe('SAMPLE_PAGES', () => {
         const regions = [...markup.matchAll(/data-color-region="([^"]+)"/g)].map(
           (match) => match[1],
         );
-        expect(regions.length, view.name).toBeGreaterThan(0);
-        expect(new Set(regions).size, view.name).toBe(regions.length);
+        expect(regions.length, view.id).toBeGreaterThan(0);
+        expect(new Set(regions).size, view.id).toBe(regions.length);
         if (view === sample) {
           for (const region of regions) {
             expect(registeredRegions.has(region), region).toBe(false);
