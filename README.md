@@ -1,36 +1,53 @@
-# Chroma
+<p align="center">
+  <a href="https://tinhssc.github.io/chroma/">
+    <img src="frontend/public/favicon.svg" alt="Chroma icon" width="48" height="48">
+  </a>
+</p>
 
-**Preview website colors and fonts in context.**
+<h1 align="center">Chroma</h1>
 
-Try your palette and typography on sample websites before applying them to your own. See how the same colors work on a landing page, in a dashboard chart, or across an online store.
+<p align="center">
+  <strong>See your colors and fonts on a website before you use them.</strong><br>
+  Preview a theme on sample pages, from landing pages to dashboards and online stores.
+</p>
 
-**[Open Chroma](https://tinhssc.github.io/chroma/)** · [Try an example theme](https://tinhssc.github.io/chroma/?colors=315c4c,f9f5ea,172b24,bd6c4b,e3eee6&font=Playfair+Display)
+<p align="center">
+  <a href="https://tinhssc.github.io/chroma/"><strong>Open Chroma</strong></a>
+  · <a href="https://tinhssc.github.io/chroma/?colors=315c4c,f9f5ea,172b24,bd6c4b,e3eee6&amp;font=Playfair+Display">Try a sample theme</a>
+</p>
 
-[![Chroma showing a color palette, font choices, and a live landing-page preview](docs/images/chroma-desktop.png)](https://tinhssc.github.io/chroma/)
+<p align="center">
+  <a href="https://tinhssc.github.io/chroma/">
+    <img src="docs/images/chroma-desktop.png" alt="Chroma on desktop, with palette and font controls beside a live landing-page preview." width="100%">
+  </a>
+</p>
 
 ## What you can do
 
-| Feature | How it helps |
-| --- | --- |
-| **Build a palette** | Edit up to 12 colors, blend neighboring swatches, and try a color on specific regions such as headings, buttons, or backgrounds. |
-| **Test typography** | Search Google Fonts or load your own font file and see the change immediately in the preview. |
-| **Check different layouts** | Try landing pages, blogs, dashboards, stores, portfolios, docs, booking pages, inboxes, and a UI component showcase. Preview a full page or a single section in desktop, tablet, or mobile widths. |
-| **Share and export** | Share a palette and font by link, copy preview details, or download a PNG, static HTML, CSS, or a design brief for AI tools (SKILL.md). |
+<p align="center">
+  <img src="docs/images/chroma-dashboard.png" alt="Chroma previewing a dashboard in a teal palette." width="68%">
+  <img src="docs/images/chroma-mobile.png" alt="Chroma on a phone, with color controls above the page preview." width="21%">
+</p>
+
+- **Build a palette.** Edit up to 12 colors, blend neighboring swatches, and apply a color directly to a heading, button, or background.
+- **Try a font in context.** Browse Google Fonts or load a font from your device. See how it looks in the preview as you make changes.
+- **Check the same theme on different layouts.** Switch between sample sites, view an individual section, or preview at desktop, tablet, and mobile widths.
+- **Share or export your result.** Copy a theme link or preview details. Download a PNG, static HTML, palette CSS, or a design brief for AI tools (SKILL.md).
 
 ## Try it
 
-1. Open [Chroma](https://tinhssc.github.io/chroma/) and pick a sample from **Preview**.
-2. Edit the swatches and choose a font. Switch preview widths or try the same palette on another sample.
-3. Open **+ → Export** to download the current preview or copy a theme link.
+1. Open [Chroma](https://tinhssc.github.io/chroma/) and select a sample from **Preview**.
+2. Pick your colors and font, then try them on another sample or at a different width.
+3. Open **+ → Export** to download the preview or copy a theme link.
 
-Chroma saves your palette and font selection in your browser. Uploaded font files are available for the current session. Shared links use the default font in place of uploaded fonts. The interface is available in English and Vietnamese.
+Chroma saves your palette and font selection in your browser. Uploaded fonts are available for the current session. A theme link carries the palette and font selection, with the default font used when you share a theme that uses an uploaded font. The interface is available in English and Vietnamese.
 
 ## Feedback and support
 
-[Report a problem or suggest an improvement](https://github.com/TinhSsc/chroma/issues) · [Support Chroma on Ko-fi](https://ko-fi.com/toancao)
+[Send feedback](https://github.com/TinhSsc/chroma/issues) · [Support Chroma on Ko-fi](https://ko-fi.com/toancao)
 
 Icons by [Lucide Animated](https://lucide-animated.com/). Fonts from [Google Fonts](https://fonts.google.com/) and [JetBrains Mono via Fontsource](https://fontsource.org/fonts/jetbrains-mono).
 
 ## License
 
-Chroma is available under the [MIT License](LICENSE).
+[MIT](LICENSE)
