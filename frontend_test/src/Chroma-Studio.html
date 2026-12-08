@@ -1,0 +1,2929 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Chroma — Website design playground</title>
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                background: #f1f2f5;
+                color: #24242b;
+                font:
+                    14px/1.45 system-ui,
+                    sans-serif;
+            }
+            button,
+            input,
+            select {
+                font: inherit;
+            }
+            button {
+                cursor: pointer;
+            }
+            button:focus-visible,
+            input:focus-visible,
+            select:focus-visible {
+                outline: 2px solid #7c61ee;
+                outline-offset: 2px;
+            }
+            button:disabled {
+                opacity: 0.45;
+                cursor: not-allowed;
+            }
+            .tool {
+                border: 1px solid #dedfe6;
+                background: white;
+                color: #292932;
+                border-radius: 8px;
+                padding: 7px 11px;
+                white-space: nowrap;
+            }
+            .tool:hover {
+                background: #f0eefb;
+            }
+            .tool.primary {
+                background: #262333;
+                color: white;
+                border-color: #262333;
+            }
+            .icon {
+                padding: 7px 10px;
+            }
+            .top {
+                position: sticky;
+                top: 0;
+                z-index: 20;
+                background: #fff;
+                border-bottom: 1px solid #dedfe6;
+                box-shadow: 0 3px 12px #23233308;
+            }
+            .bar,
+            .palbar {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                padding: 10px 18px;
+            }
+            .bar {
+                border-bottom: 1px solid #ececf0;
+            }
+            .brand {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                font-weight: 800;
+                font-size: 18px;
+                letter-spacing: -0.7px;
+                margin-right: 14px;
+            }
+            .mark {
+                width: 24px;
+                height: 24px;
+                border-radius: 8px;
+                background: conic-gradient(
+                    #a48af4,
+                    #f8c773,
+                    #7cdbb6,
+                    #6f83ec,
+                    #a48af4
+                );
+            }
+            .spacer {
+                flex: 1;
+            }
+            .muted {
+                color: #73737e;
+                font-size: 12px;
+            }
+            .palbar {
+                padding-top: 8px;
+                padding-bottom: 10px;
+            }
+            .palbar strong {
+                white-space: nowrap;
+            }
+            .palette {
+                display: flex;
+                min-width: 0;
+                flex: 1;
+                gap: 0;
+                overflow-x: auto;
+                overflow-y: hidden;
+                padding: 3px 8px;
+                scrollbar-width: thin;
+            }
+            .swatch {
+                box-shadow: inset 0 0 0 1px #7772;
+                flex: 1 0 72px;
+                min-width: 72px;
+                height: 66px;
+                border-radius: 7px;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: 5px 7px;
+                isolation: isolate;
+            }
+            .swatch .actions {
+                display: flex;
+                justify-content: space-between;
+                gap: 1px;
+            }
+            .swatch button {
+                border: 0;
+                background: transparent;
+                color: inherit;
+                font-size: 12px;
+                padding: 1px 3px;
+                border-radius: 4px;
+            }
+            .swatch button:hover {
+                background: #ffffff55;
+            }
+            .swatch .hex {
+                font-size: 11px;
+                font-weight: 750;
+                letter-spacing: 0.2px;
+                text-align: left;
+            }
+            .swatch small {
+                font-size: 10px;
+                opacity: 0.85;
+            }
+            .gap {
+                position: relative;
+                flex: 0 0 10px;
+                z-index: 3;
+                display: grid;
+                place-items: center;
+            }
+            .mix {
+                position: absolute;
+                width: 26px;
+                height: 26px;
+                border: 1px solid #ddd;
+                background: #fff;
+                color: #222;
+                border-radius: 50%;
+                font-size: 19px;
+                opacity: 0;
+                transform: scale(0.8);
+                transition: 0.12s;
+                box-shadow: 0 2px 6px #0003;
+            }
+            .gap:hover .mix,
+            .gap:focus-within .mix {
+                opacity: 1;
+                transform: scale(1);
+            }
+            .gap:before {
+                content: "";
+                position: absolute;
+                inset: 0 -8px;
+            }
+            .mix:hover {
+                opacity: 1;
+            }
+            .workspace {
+                padding: 16px 18px 30px;
+            }
+            .frame {
+                margin: auto;
+                max-width: 1600px;
+                background: white;
+                border-radius: 14px;
+                overflow: hidden;
+                border: 1px solid #dddfe5;
+                box-shadow: 0 9px 35px #24243b12;
+                transition: max-width 0.2s;
+            }
+            .frame.tablet {
+                max-width: 820px;
+            }
+            .frame.mobile {
+                max-width: 390px;
+            }
+            .browser {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                padding: 8px 13px;
+                background: #fff;
+                border-bottom: 1px solid #e5e5eb;
+                color: #747480;
+                font-size: 11px;
+            }
+            .dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #d9d9df;
+            }
+            .address {
+                flex: 1;
+                text-align: center;
+            }
+            .preview {
+                --bg: #f8f7f2;
+                --surface: #fff;
+                --ink: #172b25;
+                --primary: #286b55;
+                --accent: #e4b45e;
+                --muted: color-mix(in srgb, var(--ink) 64%, var(--bg));
+                --line: color-mix(in srgb, var(--ink) 15%, var(--bg));
+                --on: #fff;
+                --head: Georgia, serif;
+                --body: system-ui, sans-serif;
+                --hw: 700;
+                --bw: 400;
+                --hs: 1;
+                --bs: 1;
+                --tracking: -0.035em;
+                --leading: 1.5;
+                background: var(--bg);
+                color: var(--ink);
+                font-family: var(--body);
+                font-weight: var(--bw);
+                font-size: calc(15px * var(--bs));
+                line-height: var(--leading);
+                container-type: inline-size;
+                min-height: 700px;
+            }
+            .preview h1,
+            .preview h2,
+            .preview h3,
+            .preview .sitebrand {
+                font-family: var(--head);
+                font-weight: var(--hw);
+                letter-spacing: var(--tracking);
+                font-variation-settings: var(--ha, normal);
+            }
+            .preview h1 {
+                font-size: clamp(36px, calc(6.1cqw * var(--hs)), 96px);
+                line-height: 1.02;
+                margin: 12px 0 20px;
+            }
+            .preview h2 {
+                font-size: clamp(26px, calc(3.4cqw * var(--hs)), 56px);
+                line-height: 1.12;
+                margin: 10px 0 18px;
+            }
+            .preview h3 {
+                font-size: calc(20px * var(--hs));
+                margin: 8px 0;
+            }
+            .preview p {
+                color: var(--muted);
+                margin: 0 0 19px;
+            }
+            .preview a {
+                color: inherit;
+                text-decoration: none;
+            }
+            .sitehead {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px;
+                padding: 23px 5%;
+                border-bottom: 1px solid var(--line);
+                position: relative;
+            }
+            .sitebrand {
+                font-size: 25px;
+                white-space: nowrap;
+                letter-spacing: -0.06em !important;
+            }
+            .nav {
+                display: flex;
+                align-items: center;
+                gap: 26px;
+                font-size: 0.9em;
+            }
+            .nav a:hover,
+            .foot a:hover {
+                text-decoration: underline;
+            }
+            .sitehead .right {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+            .sitehead.center {
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+            }
+            .sitehead.center .right {
+                justify-content: end;
+            }
+            .sitehead.center .sitebrand {
+                grid-column: 2;
+                grid-row: 1;
+            }
+            .sitehead.center .nav {
+                grid-column: 1;
+                grid-row: 1;
+            }
+            .sitehead.pill {
+                margin: 18px 4% 0;
+                border: 1px solid var(--line);
+                border-radius: 60px;
+                padding: 14px 22px;
+                background: var(--surface);
+            }
+            .sitehead.minimal .nav {
+                display: none;
+            }
+            .sitehead details {
+                position: relative;
+            }
+            .sitehead summary {
+                cursor: pointer;
+                list-style: none;
+            }
+            .navpop {
+                position: absolute;
+                top: 35px;
+                right: 0;
+                min-width: 180px;
+                z-index: 4;
+                background: var(--surface);
+                border: 1px solid var(--line);
+                padding: 18px;
+                box-shadow: 0 12px 30px #0002;
+                border-radius: 12px;
+                display: grid;
+                gap: 12px;
+            }
+            .sitebtn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                background: var(--primary);
+                color: var(--on) !important;
+                border: 1px solid var(--primary);
+                padding: 12px 20px;
+                font-family: inherit;
+                font-weight: 650;
+                border-radius: 8px;
+                text-decoration: none;
+                cursor: pointer;
+                white-space: nowrap;
+            }
+            .sitebtn.alt {
+                background: transparent;
+                color: var(--ink) !important;
+                border-color: var(--line);
+            }
+            .sitebtn:hover {
+                filter: brightness(0.93);
+            }
+            .hero {
+                padding: 65px 5%;
+                display: grid;
+                grid-template-columns: 1.04fr 0.96fr;
+                align-items: center;
+                gap: 5%;
+                min-height: 430px;
+            }
+            .hero .copy {
+                max-width: 650px;
+            }
+            .eyebrow {
+                font-size: 0.75em;
+                font-weight: 750;
+                text-transform: uppercase;
+                letter-spacing: 0.15em;
+                color: var(--primary);
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .eyebrow:before {
+                content: "";
+                width: 8px;
+                height: 8px;
+                background: var(--accent);
+                border-radius: 50%;
+            }
+            .buttons {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                margin: 25px 0 0;
+            }
+            .hero.centered {
+                text-align: center;
+                display: block;
+                padding-bottom: 0;
+            }
+            .hero.centered .copy {
+                margin: auto;
+            }
+            .hero.centered .buttons {
+                justify-content: center;
+            }
+            .hero.centered .art {
+                max-width: 900px;
+                margin: 38px auto 0;
+            }
+            .art {
+                width: 100%;
+                border-radius: 16px;
+                overflow: hidden;
+                min-height: 250px;
+                aspect-ratio: 1.25;
+                background: var(--surface);
+                position: relative;
+                display: grid;
+                place-items: center;
+            }
+            .art svg {
+                width: 100%;
+                height: 100%;
+                display: block;
+            }
+            .hero.centered .art {
+                aspect-ratio: 2.4;
+                min-height: 190px;
+            }
+            .art .dashboard {
+                width: 86%;
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                padding: 18px;
+                box-shadow: 0 20px 70px #0002;
+                transform: rotate(-3deg);
+            }
+            .dashhead {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                border-bottom: 1px solid var(--line);
+                padding-bottom: 10px;
+            }
+            .dashnum {
+                font-size: 38px;
+                font-weight: 800;
+                letter-spacing: -0.05em;
+            }
+            .dashbars {
+                height: 110px;
+                display: flex;
+                align-items: end;
+                gap: 7px;
+                margin: 14px 0;
+            }
+            .dashbars i {
+                flex: 1;
+                background: var(--primary);
+                border-radius: 4px 4px 0 0;
+            }
+            .dashbars i:nth-child(3n) {
+                background: var(--accent);
+            }
+            .strip {
+                border-top: 1px solid var(--line);
+                border-bottom: 1px solid var(--line);
+                padding: 23px 5%;
+                display: flex;
+                justify-content: space-between;
+                gap: 15px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+            .strip span {
+                font-family: var(--head);
+                font-size: 1.15em;
+                font-weight: 700;
+                opacity: 0.75;
+            }
+            .section {
+                padding: 58px 5%;
+            }
+            .section.tint {
+                background: var(--surface);
+            }
+            .sectiontop {
+                display: flex;
+                justify-content: space-between;
+                align-items: end;
+                gap: 15px;
+                margin-bottom: 26px;
+            }
+            .sectiontop p {
+                max-width: 440px;
+            }
+            .cards {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+            .item {
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                padding: 22px;
+                min-width: 0;
+            }
+            .item p {
+                font-size: 0.9em;
+            }
+            .item .glyph {
+                width: 43px;
+                height: 43px;
+                display: grid;
+                place-items: center;
+                background: color-mix(
+                    in srgb,
+                    var(--primary) 14%,
+                    var(--surface)
+                );
+                color: var(--primary);
+                border-radius: 10px;
+                font-size: 23px;
+            }
+            .item .art {
+                aspect-ratio: 1.5;
+                min-height: 100px;
+                margin-bottom: 15px;
+            }
+            .tag {
+                display: inline-block;
+                border-radius: 20px;
+                background: color-mix(
+                    in srgb,
+                    var(--extra, var(--accent)) 28%,
+                    var(--surface)
+                );
+                padding: 4px 9px;
+                font-size: 0.75em;
+                font-weight: 650;
+            }
+            .split {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+                align-items: center;
+            }
+            .quote {
+                padding: 35px 5%;
+                background: var(--primary);
+                color: var(--on);
+            }
+            .quote h2 {
+                max-width: 800px;
+            }
+            .quote p {
+                color: var(--on);
+                opacity: 0.8;
+            }
+            .foot {
+                padding: 38px 5%;
+                border-top: 1px solid var(--line);
+                display: grid;
+                grid-template-columns: 1.5fr repeat(3, 1fr);
+                gap: 20px;
+            }
+            .foot div {
+                display: grid;
+                gap: 8px;
+                align-content: start;
+            }
+            .foot a {
+                font-size: 0.88em;
+                color: var(--muted);
+            }
+            .foot input,
+            .preview input {
+                font: inherit;
+                background: var(--bg);
+                color: var(--ink);
+                border: 1px solid var(--line);
+                border-radius: 7px;
+                padding: 11px;
+                min-width: 0;
+            }
+            .preview .newsletter {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+            .preview .newsletter input {
+                flex: 1;
+            }
+            .preview .productgrid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .preview .editorial h1 {
+                font-size: clamp(40px, calc(7.4cqw * var(--hs)), 112px);
+            }
+            .preview .editorial .art {
+                border-radius: 0;
+            }
+            .preview .price {
+                font-size: 32px;
+                font-weight: 800;
+            }
+            .preview .note {
+                font-size: 0.8em;
+                color: var(--muted);
+            }
+            .preview .eventdate {
+                font-size: 1.1em;
+                border-top: 1px solid var(--line);
+                padding-top: 12px;
+            }
+            .preview .mobile-nav {
+                display: none;
+            }
+            .preview .outline {
+                border: 1px solid var(--line);
+                padding: 18px;
+                border-radius: 10px;
+            }
+            .preview .faq details {
+                border-bottom: 1px solid var(--line);
+                padding: 16px 0;
+            }
+            .preview .faq summary {
+                cursor: pointer;
+                font-weight: 650;
+            }
+            .preview .faq p {
+                margin: 12px 0 0;
+            }
+            .preview .sitehead.megamenu .navpop {
+                left: 0;
+                right: auto;
+                width: 310px;
+                grid-template-columns: 1fr 1fr;
+            }
+            .preview .sitehead.megamenu details {
+                position: static;
+            }
+            .preview .sitehead.megamenu .navpop {
+                top: 100%;
+                left: 5%;
+            }
+            .preview .sitehead .right .sitebtn {
+                padding: 9px 14px;
+            }
+            .preview .cart {
+                border: 0;
+                background: none;
+                color: inherit;
+                font: inherit;
+                cursor: pointer;
+            }
+            .preview .sitehead .nav a {
+                white-space: nowrap;
+            }
+            .preview[data-template="shop"] .hero {
+                grid-template-columns: 0.8fr 1.2fr;
+            }
+            .preview[data-template="shop"] .hero .art {
+                border-radius: 0;
+                aspect-ratio: 1.4;
+            }
+            .preview[data-template="shop"] .item {
+                padding: 12px;
+                border-radius: 4px;
+            }
+            .preview[data-template="shop"] .item .art {
+                aspect-ratio: 1;
+                border-radius: 3px;
+            }
+            .preview[data-template="shop"] .sitebtn {
+                border-radius: 2px;
+            }
+            .preview[data-template="blog"] .hero {
+                grid-template-columns: 1fr 1fr;
+                gap: 3%;
+            }
+            .preview[data-template="blog"] .sitehead {
+                border-bottom: 3px double var(--line);
+            }
+            .preview[data-template="blog"] .sitebrand {
+                font-size: clamp(16px, 2.5cqw, 34px);
+            }
+            .preview[data-template="blog"] .item {
+                border: 0;
+                border-top: 1px solid var(--line);
+                border-radius: 0;
+                padding: 12px 0;
+            }
+            .preview[data-template="blog"] .item .art {
+                border-radius: 0;
+            }
+            .preview[data-template="restaurant"] .hero {
+                background: var(--surface);
+                grid-template-columns: 1fr 1fr;
+            }
+            .preview[data-template="restaurant"] .hero .art {
+                border-radius: 50% 50% 16px 16px;
+                aspect-ratio: 1.1;
+            }
+            .preview[data-template="restaurant"] .sitebtn {
+                border-radius: 50px;
+            }
+            .preview[data-template="travel"] .hero .art {
+                border-radius: 100px 100px 10px 10px;
+            }
+            .preview[data-template="travel"] .item .art {
+                aspect-ratio: 1.15;
+            }
+            .preview[data-template="event"] .hero {
+                background: var(--primary);
+                color: var(--on);
+                padding-bottom: 40px;
+            }
+            .preview[data-template="event"] .hero .eyebrow,
+            .preview[data-template="event"] .hero p {
+                color: var(--on);
+            }
+            .preview[data-template="event"] .hero .sitebtn {
+                background: var(--accent);
+                color: var(--on-accent) !important;
+                border-color: var(--accent);
+            }
+            .preview[data-template="event"] .hero .sitebtn.alt {
+                background: transparent;
+                color: var(--on) !important;
+                border-color: var(--on);
+            }
+            .preview[data-template="event"] .hero .art {
+                max-width: 700px;
+            }
+            .preview[data-template="agency"] .hero h1 {
+                font-size: clamp(40px, calc(8cqw * var(--hs)), 110px);
+            }
+            .preview[data-template="portfolio"] .hero {
+                grid-template-columns: 1.1fr 0.9fr;
+            }
+            .preview[data-template="realestate"] .hero .art {
+                border-radius: 3px;
+            }
+            .preview[data-template="finance"] .sitebtn {
+                border-radius: 30px;
+            }
+            .preview[data-template="education"] .item {
+                border-radius: 18px;
+            }
+            .preview[data-template="game"] .hero .art {
+                border-radius: 24px 24px 0 0;
+            }
+            @container (max-width:740px) {
+                .preview[data-template] .hero:not(.centered) {
+                    grid-template-columns: 1fr;
+                }
+                .preview[data-template] .hero h1 {
+                    font-size: clamp(35px, 9cqw, 60px);
+                }
+            }
+            .panel {
+                position: fixed;
+                z-index: 40;
+                top: 64px;
+                right: 18px;
+                width: min(460px, calc(100vw - 24px));
+                max-height: calc(100dvh - 82px);
+                overflow: auto;
+                background: white;
+                border: 1px solid #dddfe6;
+                border-radius: 13px;
+                box-shadow: 0 20px 70px #18142630;
+                padding: 16px;
+            }
+            .panel[hidden] {
+                display: none;
+            }
+            .panelhead {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 12px;
+            }
+            .panelhead h2 {
+                margin: 0;
+                font-size: 17px;
+            }
+            .field {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                margin: 8px 0;
+            }
+            .field > * {
+                min-width: 0;
+            }
+            .field label {
+                font-size: 12px;
+                color: #5e5e69;
+                min-width: 75px;
+            }
+            .panel
+                input:not([type="range"]):not([type="checkbox"]):not(
+                    [type="color"]
+                ),
+            .panel select {
+                width: 100%;
+                border: 1px solid #dddfe6;
+                border-radius: 7px;
+                padding: 8px;
+                background: white;
+                color: #25252e;
+            }
+            .panel input[type="range"] {
+                flex: 1;
+                accent-color: #6550d4;
+            }
+            .panel input[type="color"] {
+                width: 55px;
+                height: 42px;
+                border: 0;
+                background: transparent;
+            }
+            .panel .sectionlabel {
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                color: #777;
+                margin: 16px 0 8px;
+                font-weight: 700;
+            }
+            .panel .row {
+                display: flex;
+                gap: 7px;
+                flex-wrap: wrap;
+            }
+            .fontlist {
+                max-height: 260px;
+                overflow: auto;
+                border: 1px solid #e5e5eb;
+                border-radius: 8px;
+            }
+            .fontrow {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                padding: 9px;
+                border-bottom: 1px solid #eee;
+            }
+            .fontrow:last-child {
+                border: 0;
+            }
+            .fontrow .sample {
+                flex: 1;
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .fontrow .sample b {
+                display: block;
+                font-size: 11px;
+                font-family: system-ui;
+                color: #6e6e78;
+            }
+            .fontrow .sample span {
+                font-size: 19px;
+            }
+            .fontrow button {
+                font-size: 12px;
+            }
+            .toast {
+                position: fixed;
+                bottom: 18px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #252431;
+                color: white;
+                z-index: 60;
+                padding: 10px 18px;
+                border-radius: 9px;
+                box-shadow: 0 5px 25px #0002;
+                max-width: 90vw;
+            }
+            .toast[hidden] {
+                display: none;
+            }
+            .rolegrid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 7px;
+            }
+            .rolegrid label {
+                display: grid;
+                gap: 3px;
+                font-size: 12px;
+            }
+            .templategrid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .templategrid button {
+                text-align: left;
+                white-space: normal;
+            }
+            .templategrid button.active {
+                border-color: #7963db;
+                background: #f1edff;
+            }
+            .palettepreset {
+                display: flex;
+                height: 34px;
+                width: 100%;
+                border: 1px solid #ddd;
+                border-radius: 7px;
+                overflow: hidden;
+                padding: 0;
+                margin: 5px 0;
+            }
+            .palettepreset span {
+                flex: 1;
+            }
+            .panel .status {
+                font-size: 12px;
+                color: #777;
+                margin: 6px 0;
+            }
+            .bar .fontbutton {
+                max-width: 220px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .swatch[draggable="true"] {
+                cursor: grab;
+            }
+            .swatch.dragover {
+                outline: 2px dashed white;
+                outline-offset: -4px;
+            }
+            @container (max-width:740px) {
+                .preview .sitehead .nav,
+                .preview .sitehead .right > a {
+                    display: none;
+                }
+                .preview .mobile-nav {
+                    display: block;
+                }
+                .preview .sitehead.center {
+                    display: flex;
+                }
+                .preview .hero,
+                .preview .split {
+                    grid-template-columns: 1fr;
+                    padding-top: 35px;
+                    gap: 24px;
+                }
+                .preview .hero.centered {
+                    display: block;
+                }
+                .preview .hero h1 {
+                    font-size: clamp(35px, 9cqw, 60px);
+                }
+                .preview .cards,
+                .preview .productgrid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .preview .section {
+                    padding: 35px 5%;
+                }
+                .preview .sectiontop {
+                    display: block;
+                }
+                .preview .foot {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .preview .art {
+                    min-height: 180px;
+                }
+                .preview .hero {
+                    min-height: 0;
+                }
+            }
+            @container (max-width:430px) {
+                .preview .cards,
+                .preview .productgrid {
+                    grid-template-columns: 1fr;
+                }
+                .preview .sitebrand {
+                    font-size: 20px;
+                }
+                .preview .sitehead {
+                    padding: 15px 5%;
+                }
+                .preview .foot {
+                    grid-template-columns: 1fr;
+                }
+                .preview .item {
+                    padding: 15px;
+                }
+                .preview .hero.centered .art {
+                    aspect-ratio: 1.5;
+                }
+            }
+            @media (max-width: 760px) {
+                .bar,
+                .palbar {
+                    padding: 8px;
+                    gap: 5px;
+                }
+                .brand {
+                    font-size: 15px;
+                    margin-right: 0;
+                }
+                .brand .mark {
+                    width: 20px;
+                    height: 20px;
+                }
+                .bar .muted,
+                .palbar strong,
+                .desktoponly {
+                    display: none;
+                }
+                .bar .tool {
+                    padding: 6px 8px;
+                    font-size: 12px;
+                }
+                .palbar {
+                    flex-wrap: wrap;
+                }
+                .palette {
+                    order: 4;
+                    flex-basis: 100%;
+                }
+                .swatch {
+                    height: 58px;
+                }
+                .gap .mix {
+                    opacity: 1;
+                    transform: scale(0.8);
+                }
+                .workspace {
+                    padding: 8px;
+                }
+                .panel {
+                    top: 52px;
+                    right: 8px;
+                }
+                .bar .fontbutton {
+                    max-width: 120px;
+                }
+                .bar select {
+                    max-width: 105px;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                * {
+                    transition: none !important;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="top">
+            <div class="bar">
+                <div class="brand">
+                    <span class="mark"></span>Chroma<span class="muted"
+                        >studio</span
+                    >
+                </div>
+                <select
+                    class="tool"
+                    id="template"
+                    aria-label="Website template"
+                ></select>
+                <div class="spacer"></div>
+                <button
+                    class="tool desktoponly"
+                    id="device"
+                    title="Desktop / tablet / mobile"
+                >
+                    ▣ Desktop</button
+                ><button class="tool fontbutton" id="fonts">Aa Fonts</button
+                ><button class="tool icon" id="menu" aria-label="Menu mở rộng">
+                    ☰
+                </button>
+            </div>
+            <div class="palbar">
+                <strong>Quick palette</strong
+                ><button
+                    class="tool primary"
+                    id="generate"
+                    title="Space: tạo bảng màu"
+                >
+                    ↻ Generate
+                </button>
+                <div class="palette" id="palette"></div>
+                <button class="tool icon" id="add" title="Thêm màu">＋</button
+                ><button class="tool icon desktoponly" id="undo" title="Undo">
+                    ↶</button
+                ><button
+                    class="tool icon"
+                    id="paletteMore"
+                    title="Cài đặt bảng màu"
+                >
+                    ···
+                </button>
+            </div>
+        </header>
+        <main class="workspace">
+            <div class="frame" id="frame">
+                <div class="browser">
+                    <i class="dot"></i><i class="dot"></i><i class="dot"></i>
+                    <div class="address" id="address">preview / studio</div>
+                    <span>LIVE</span>
+                </div>
+                <div class="preview" id="preview"></div>
+            </div>
+        </main>
+        <aside class="panel" id="panel" hidden></aside>
+        <div class="toast" id="toast" hidden></div>
+        <script>
+            "use strict";
+            const $ = (id) => document.getElementById(id),
+                esc = (x) =>
+                    String(x ?? "").replace(
+                        /[&<>"']/g,
+                        (c) =>
+                            ({
+                                "&": "&amp;",
+                                "<": "&lt;",
+                                ">": "&gt;",
+                                '"': "&quot;",
+                                "'": "&#39;",
+                            })[c],
+                    ),
+                clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+            const defaults = [
+                "#F8F7F2",
+                "#FFFFFF",
+                "#172B25",
+                "#286B55",
+                "#E4B45E",
+            ];
+            const templates = [
+                {
+                    id: "saas",
+                    name: "SaaS / Startup",
+                    brand: "orbit.",
+                    nav: ["Product", "Solutions", "Pricing", "Resources"],
+                    tag: "The smarter way to work",
+                    title: "Make room for\nyour best work.",
+                    desc: "Bring projects, people and ideas together in one beautifully simple workspace.",
+                    cta: "Start for free",
+                    alt: "Watch demo",
+                    art: "dashboard",
+                    section: "Everything you need to move forward.",
+                    cards: [
+                        "One connected workspace",
+                        "Insights that matter",
+                        "Built for your team",
+                    ],
+                    layout: "pill",
+                },
+                {
+                    id: "shop",
+                    name: "E-commerce / Shop",
+                    brand: "form & field",
+                    nav: ["Shop", "Collections", "About"],
+                    tag: "New collection / 2026",
+                    title: "Objects for\neveryday living.",
+                    desc: "Thoughtfully designed essentials that make the ordinary a little more extraordinary.",
+                    cta: "Shop collection",
+                    alt: "Our story",
+                    art: "objects",
+                    section: "Meet your new favorites.",
+                    cards: [
+                        "The Arc chair",
+                        "Everyday vessel",
+                        "Studio lamp",
+                        "Soft form stool",
+                    ],
+                    layout: "center",
+                },
+                {
+                    id: "agency",
+                    name: "Creative agency",
+                    brand: "STUDIO/01",
+                    nav: ["Work", "Services", "About", "Contact"],
+                    tag: "Independent design studio",
+                    title: "Good design.\nBetter stories.",
+                    desc: "We build distinct brands and digital experiences for people who want to make a difference.",
+                    cta: "Explore our work",
+                    alt: "Get in touch",
+                    art: "abstract",
+                    section: "Selected work / 2024–26",
+                    cards: [
+                        "A new identity",
+                        "The digital flagship",
+                        "Made to stand out",
+                    ],
+                    layout: "standard",
+                },
+                {
+                    id: "portfolio",
+                    name: "Personal portfolio",
+                    brand: "Alex Morgan",
+                    nav: ["Work", "About", "Contact"],
+                    tag: "Available for select projects",
+                    title: "Designer. Maker.\nCurious human.",
+                    desc: "I design meaningful digital products with a love for detail and a focus on people.",
+                    cta: "View projects",
+                    alt: "About me",
+                    art: "portfolio",
+                    section: "A few things I have made.",
+                    cards: [
+                        "North — Product design",
+                        "Fieldnotes — Identity",
+                        "Forma — Web design",
+                    ],
+                    layout: "minimal",
+                },
+                {
+                    id: "restaurant",
+                    name: "Restaurant / Café",
+                    brand: "olive & thyme",
+                    nav: ["Menu", "Our story", "Reservations"],
+                    tag: "Seasonal food · good company",
+                    title: "Gather around\nsomething good.",
+                    desc: "A neighborhood kitchen celebrating the little joys of fresh, seasonal food.",
+                    cta: "Book a table",
+                    alt: "View menu",
+                    art: "food",
+                    section: "A taste of the season.",
+                    cards: [
+                        "Garden bowl",
+                        "House-made pasta",
+                        "Something sweet",
+                    ],
+                    layout: "center",
+                },
+                {
+                    id: "travel",
+                    name: "Travel / Hotel",
+                    brand: "elsewhere.",
+                    nav: ["Destinations", "Stays", "Experiences"],
+                    tag: "A little further from ordinary",
+                    title: "Find your\nkind of escape.",
+                    desc: "Unforgettable places, carefully selected for the curious and the quietly adventurous.",
+                    cta: "Explore destinations",
+                    alt: "How it works",
+                    art: "landscape",
+                    section: "Places worth getting lost in.",
+                    cards: [
+                        "Mountain retreat",
+                        "Coastal hideaway",
+                        "Forest cabin",
+                    ],
+                    layout: "standard",
+                },
+                {
+                    id: "blog",
+                    name: "Magazine / Blog",
+                    brand: "THE SUNDAY EDIT",
+                    nav: ["Culture", "Design", "Living", "Travel"],
+                    tag: "Issue 024 · December",
+                    title: "A slower look\nat a faster world.",
+                    desc: "Essays, ideas and stories for the endlessly curious. A little inspiration for your everyday.",
+                    cta: "Read the latest",
+                    alt: "Subscribe",
+                    art: "editorial",
+                    section: "Fresh from the journal.",
+                    cards: [
+                        "The art of doing less",
+                        "Spaces that feel like home",
+                        "A different way to see",
+                    ],
+                    layout: "center",
+                },
+                {
+                    id: "finance",
+                    name: "Fintech / Banking",
+                    brand: "mint.",
+                    nav: ["Personal", "Business", "Security"],
+                    tag: "Money, made simpler",
+                    title: "Your money.\nYour next move.",
+                    desc: "A modern account that helps you spend smarter, save effortlessly and stay in control.",
+                    cta: "Open an account",
+                    alt: "See how it works",
+                    art: "finance",
+                    section: "A better relationship with money.",
+                    cards: [
+                        "Spend with confidence",
+                        "Make savings effortless",
+                        "See the bigger picture",
+                    ],
+                    layout: "pill",
+                },
+                {
+                    id: "education",
+                    name: "Education / Courses",
+                    brand: "learnwell",
+                    nav: ["Courses", "Instructors", "Community"],
+                    tag: "Learn something new today",
+                    title: "Small steps.\nBig possibilities.",
+                    desc: "Practical courses from people who love what they do. Build skills that stay with you.",
+                    cta: "Explore courses",
+                    alt: "Become a member",
+                    art: "books",
+                    section: "Find your next favorite subject.",
+                    cards: [
+                        "Design fundamentals",
+                        "Creative coding",
+                        "Photography essentials",
+                    ],
+                    layout: "megamenu",
+                },
+                {
+                    id: "event",
+                    name: "Event / Conference",
+                    brand: "NEXT/26",
+                    nav: ["Speakers", "Schedule", "Venue"],
+                    tag: "June 12–14 · 2027",
+                    title: "Ideas in\ngood company.",
+                    desc: "Three days of inspiring talks, fresh perspectives and meaningful conversations.",
+                    cta: "Get your ticket",
+                    alt: "Meet the speakers",
+                    art: "event",
+                    section: "Meet the minds behind the ideas.",
+                    cards: [
+                        "Opening keynote",
+                        "Design for tomorrow",
+                        "The future of work",
+                    ],
+                    layout: "standard",
+                },
+                {
+                    id: "realestate",
+                    name: "Real estate / Architecture",
+                    brand: "habitat.",
+                    nav: ["Properties", "Neighborhoods", "About"],
+                    tag: "Spaces for a better life",
+                    title: "A place to\nfeel at home.",
+                    desc: "Discover thoughtfully designed homes and spaces in places you will love to live.",
+                    cta: "Explore properties",
+                    alt: "Talk to us",
+                    art: "house",
+                    section: "Discover our latest properties.",
+                    cards: [
+                        "The courtyard house",
+                        "Westside residence",
+                        "The garden loft",
+                    ],
+                    layout: "megamenu",
+                },
+                {
+                    id: "game",
+                    name: "Game marketing landing",
+                    brand: "CITY / WORLD",
+                    nav: ["About", "Features", "Media", "Community"],
+                    tag: "A new world to discover",
+                    title: "Build your city.\nMake your move.",
+                    desc: "A modern board game adventure where every turn opens up new possibilities. Play with friends and create your own story.",
+                    cta: "Play now",
+                    alt: "Watch trailer",
+                    art: "city",
+                    section: "A whole city of possibilities.",
+                    cards: [
+                        "Explore new cities",
+                        "Trade and build",
+                        "Play with friends",
+                    ],
+                    layout: "pill",
+                },
+            ];
+            const preset = [
+                defaults,
+                ["#0F172A", "#1E293B", "#F8FAFC", "#818CF8", "#FBBF24"],
+                ["#FAF4ED", "#FFFFFF", "#32251D", "#A64D39", "#E9AD6A"],
+                ["#F1F4FF", "#FFFFFF", "#1B244A", "#384FD6", "#F5B9DF"],
+                ["#111111", "#252525", "#F5F5F5", "#F5E642", "#BD8CFF"],
+                ["#F9F5F7", "#FFF", "#41263C", "#9B477D", "#F2B57C"],
+                ["#E8F4F6", "#FFFFFF", "#143D4B", "#147F94", "#FFBA86"],
+                ["#F5F4F0", "#EAE7E1", "#191919", "#252525", "#D4A373"],
+            ];
+            const make = (c) => ({
+                id: Math.random().toString(36).slice(2),
+                hex: c.toUpperCase(),
+                locked: false,
+            });
+            let state = {
+                colors: defaults.map(make),
+                roles: {},
+                template: "saas",
+                nav: "auto",
+                mode: "auto",
+                method: "harmony",
+                device: "desktop",
+                fonts: {
+                    heading: {
+                        family: "Georgia",
+                        id: "system-georgia",
+                        system: true,
+                        category: "serif",
+                        weight: 700,
+                    },
+                    body: {
+                        family: "system-ui",
+                        id: "system-ui",
+                        system: true,
+                        weight: 400,
+                    },
+                },
+                hs: 1,
+                bs: 1,
+                tracking: -0.035,
+                leading: 1.5,
+            };
+            let history = [],
+                future = [],
+                panelType = "",
+                activeColor = null,
+                dragId = null,
+                roleTarget = "heading";
+            try {
+                let s = JSON.parse(localStorage.getItem("chroma-studio-v2"));
+                if (s?.colors?.length >= 2) state = { ...state, ...s };
+            } catch (e) {}
+            function save() {
+                try {
+                    localStorage.setItem(
+                        "chroma-studio-v2",
+                        JSON.stringify(state),
+                    );
+                } catch (e) {}
+            }
+            function snap() {
+                history.push(JSON.stringify(state));
+                if (history.length > 80) history.shift();
+                future = [];
+            }
+            function update(fn) {
+                snap();
+                fn();
+                render();
+                save();
+            }
+            function undo(redo = false) {
+                let a = redo ? future : history,
+                    b = redo ? history : future;
+                if (!a.length) return;
+                b.push(JSON.stringify(state));
+                state = JSON.parse(a.pop());
+                render();
+                save();
+                if (panelType) showPanel(panelType);
+            }
+            function rgb(h) {
+                h = h.replace("#", "");
+                if (h.length === 3)
+                    h = h
+                        .split("")
+                        .map((x) => x + x)
+                        .join("");
+                return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+            }
+            function hex(a) {
+                return (
+                    "#" +
+                    a
+                        .map((x) =>
+                            Math.round(clamp(x, 0, 255))
+                                .toString(16)
+                                .padStart(2, "0"),
+                        )
+                        .join("")
+                        .toUpperCase()
+                );
+            }
+            function linear(x) {
+                x /= 255;
+                return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+            }
+            function gamma(x) {
+                return (
+                    255 *
+                    (x <= 0.0031308
+                        ? 12.92 * x
+                        : 1.055 * x ** (1 / 2.4) - 0.055)
+                );
+            }
+            function lum(h) {
+                let [r, g, b] = rgb(h).map(linear);
+                return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            }
+            function contrast(a, b) {
+                let x = lum(a),
+                    y = lum(b);
+                return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+            }
+            function fg(h) {
+                return contrast(h, "#FFFFFF") > contrast(h, "#111111")
+                    ? "#FFFFFF"
+                    : "#111111";
+            }
+            function lab(h) {
+                let [r, g, b] = rgb(h).map(linear),
+                    l = Math.cbrt(
+                        0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b,
+                    ),
+                    m = Math.cbrt(
+                        0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b,
+                    ),
+                    s = Math.cbrt(
+                        0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b,
+                    );
+                return [
+                    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+                    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+                    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+                ];
+            }
+            function unlab([L, a, b]) {
+                let l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3,
+                    m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3,
+                    s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+                return [
+                    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+                    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+                    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+                ].map(gamma);
+            }
+            function lch(L, C, H) {
+                let a = Math.cos((H * Math.PI) / 180),
+                    b = Math.sin((H * Math.PI) / 180),
+                    v;
+                for (let i = 0; i < 24; i++) {
+                    v = unlab([L, C * a, C * b]);
+                    if (v.every((n) => n >= -0.001 && n <= 255.001)) break;
+                    C *= 0.86;
+                }
+                return hex(v);
+            }
+            function mix(a, b, t = 0.5, space = "oklab") {
+                let A = space === "rgb" ? rgb(a) : lab(a),
+                    B = space === "rgb" ? rgb(b) : lab(b),
+                    v = A.map((x, i) => x + (B[i] - x) * t);
+                return hex(space === "rgb" ? v : unlab(v));
+            }
+            function colorParse(s) {
+                s = s.trim();
+                if (/^#?[0-9a-f]{6}$/i.test(s))
+                    return "#" + s.replace("#", "").toUpperCase();
+                if (/^#[0-9a-f]{3}$/i.test(s)) return hex(rgb(s));
+                if (
+                    !CSS.supports("color", s) ||
+                    /var\(|currentcolor|inherit/i.test(s)
+                )
+                    return null;
+                let cv = document.createElement("canvas").getContext("2d");
+                cv.fillStyle = s;
+                cv.fillRect(0, 0, 1, 1);
+                return hex([...cv.getImageData(0, 0, 1, 1).data].slice(0, 3));
+            }
+            function generate() {
+                update(() => {
+                    let H = Math.random() * 360,
+                        L =
+                            state.mode === "dark"
+                                ? 0.18
+                                : state.mode === "light"
+                                  ? 0.96
+                                  : Math.random() < 0.28
+                                    ? 0.18
+                                    : 0.96,
+                        dark = L < 0.5,
+                        base = state.colors.find((c) => c.locked);
+                    if (base) {
+                        let q = lab(base.hex);
+                        H = (Math.atan2(q[2], q[1]) * 180) / Math.PI;
+                    }
+                    let off =
+                        {
+                            mono: 0,
+                            analog: 30,
+                            complement: 180,
+                            triad: 120,
+                            harmony: 145,
+                            random: Math.random() * 360,
+                        }[state.method] ?? 50;
+                    let cs = [
+                        lch(L, 0.018, H),
+                        lch(dark ? 0.26 : 0.995, 0.01, H),
+                        lch(dark ? 0.94 : 0.22, 0.035, H),
+                        lch(dark ? 0.7 : 0.48, 0.14, H),
+                        lch(0.77, 0.15, H + off),
+                    ];
+                    state.colors = state.colors.map((c, i) =>
+                        c.locked
+                            ? c
+                            : {
+                                  ...c,
+                                  hex:
+                                      cs[i] ||
+                                      lch(
+                                          0.48 + Math.random() * 0.35,
+                                          0.13,
+                                          H + (off * i) / 2,
+                                      ),
+                              },
+                    );
+                });
+            }
+            function theme() {
+                let cs = state.colors.map((c) => c.hex),
+                    sorted = [...cs].sort((a, b) => lum(a) - lum(b)),
+                    dark =
+                        state.mode === "dark" ||
+                        (state.mode === "auto" && lum(cs[0]) < 0.22),
+                    bg = dark ? sorted[0] : sorted.at(-1),
+                    ink = dark ? sorted.at(-1) : sorted[0],
+                    neutral = dark ? "#15151A" : "#FFFFFF";
+                if (contrast(bg, ink) < 4.5) ink = fg(bg);
+                let remaining = cs
+                    .filter((c) => c !== bg && c !== ink)
+                    .sort((a, b) => {
+                        let A = lab(a),
+                            B = lab(b);
+                        return Math.hypot(B[1], B[2]) - Math.hypot(A[1], A[2]);
+                    });
+                let t = {
+                    bg,
+                    surface: mix(bg, neutral, 0.62),
+                    ink,
+                    primary: remaining[0] || ink,
+                    accent: remaining[1] || mix(bg, ink, 0.4),
+                };
+                if (
+                    cs.length === 5 &&
+                    contrast(cs[0], cs[2]) >= 4.5 &&
+                    (state.mode === "auto" || lum(cs[0]) < 0.22 === dark)
+                )
+                    t = {
+                        bg: cs[0],
+                        surface: cs[1],
+                        ink: cs[2],
+                        primary: cs[3],
+                        accent: cs[4],
+                    };
+                for (let k of Object.keys(t)) {
+                    let c = state.colors.find((c) => c.id === state.roles[k]);
+                    if (c) t[k] = c.hex;
+                }
+                return t;
+            }
+            function toast(s) {
+                $("toast").textContent = s;
+                $("toast").hidden = false;
+                clearTimeout(toast.t);
+                toast.t = setTimeout(() => ($("toast").hidden = true), 2400);
+            }
+            async function copy(s) {
+                try {
+                    await navigator.clipboard.writeText(s);
+                } catch (e) {
+                    let t = document.createElement("textarea");
+                    t.value = s;
+                    document.body.append(t);
+                    t.select();
+                    document.execCommand("copy");
+                    t.remove();
+                }
+                toast("Đã sao chép");
+            }
+            function insert(i, c) {
+                if (state.colors.length >= 20) return toast("Tối đa 20 màu");
+                update(() => {
+                    if (
+                        state.colors.length === 5 &&
+                        Object.keys(state.roles).length === 0
+                    ) {
+                        ["bg", "surface", "ink", "primary", "accent"].forEach(
+                            (k, j) => (state.roles[k] = state.colors[j].id),
+                        );
+                    }
+                    state.colors.splice(i, 0, make(c));
+                });
+            }
+            function renderPalette() {
+                let p = $("palette");
+                p.innerHTML = state.colors
+                    .map(
+                        (c, i) =>
+                            `<div class="swatch" draggable="true" data-id="${c.id}" style="background:${c.hex};color:${fg(c.hex)}"><div class="actions"><button data-act="lock" aria-label="${c.locked ? "Mở khóa" : "Khóa"} màu" title="${c.locked ? "Mở khóa" : "Khóa"}">${c.locked ? "🔒" : "🔓"}</button><button data-act="copy" title="Sao chép">▢</button><button data-act="remove" title="Xóa" ${c.locked || state.colors.length <= 2 ? "disabled" : ""}>×</button></div><button class="hex" data-act="edit" title="Chỉnh sửa màu">${c.hex}</button><small>${
+                                Object.entries(theme())
+                                    .filter(([k, v]) => v === c.hex)
+                                    .map(([k]) => k)
+                                    .join(" / ") || `Màu ${i + 1}`
+                            }</small></div>${i < state.colors.length - 1 ? `<div class="gap"><button class="mix" data-mix="${i}" aria-label="Pha màu giữa ${c.hex} và ${state.colors[i + 1].hex}" title="Pha màu OKLab">＋</button></div>` : ""}`,
+                    )
+                    .join("");
+                $("undo").disabled = !history.length;
+            }
+            function art(kind, index = 0) {
+                let P = "var(--primary)",
+                    A = "var(--accent)",
+                    S = "var(--surface)",
+                    B = "var(--bg)",
+                    I = "var(--ink)";
+                let base = `<rect width="600" height="420" fill="${S}"/><circle cx="480" cy="80" r="165" fill="${A}" opacity=".20"/><circle cx="60" cy="360" r="185" fill="${P}" opacity=".12"/>`;
+                let shapes = "";
+                if (kind === "dashboard" || kind === "finance") {
+                    return `<div class="art" style="background:color-mix(in srgb,var(--primary) 15%,var(--surface))"><div class="dashboard"><div class="dashhead"><b>${kind === "finance" ? "Total balance" : "Overview"}</b><span class="tag">+12.8%</span></div><div class="note">${kind === "finance" ? "Available funds" : "Total activity"}</div><div class="dashnum">${kind === "finance" ? "$24,680" : "48,520"}</div><div class="dashbars">${[35, 58, 43, 72, 55, 84, 62, 95, 72, 100, 81, 94].map((h) => `<i style="height:${h}%"></i>`).join("")}</div><div class="dashhead"><span>Last 12 months</span><b>↗ Growth</b></div></div></div>`;
+                }
+                if (kind === "landscape") {
+                    shapes = `<rect width="600" height="420" fill="${A}" opacity=".35"/><circle cx="430" cy="100" r="55" fill="${A}"/><path d="M0 300L170 85 350 300 460 150 600 320V420H0" fill="${P}" opacity=".7"/><path d="M0 335L220 180 390 345 600 235V420H0" fill="${P}"/><path d="M0 380Q200 300 350 380T600 355V420H0" fill="${I}" opacity=".65"/>`;
+                } else if (kind === "objects") {
+                    shapes = `<ellipse cx="300" cy="345" rx="180" ry="32" fill="${I}" opacity=".12"/>${index % 3 === 0 ? `<rect x="205" y="90" width="180" height="160" rx="55" fill="${P}"/><rect x="170" y="220" width="235" height="68" rx="26" fill="${A}"/><path d="M200 275L180 350M375 275L395 350" stroke="${I}" stroke-width="15" stroke-linecap="round"/>` : index % 3 === 1 ? `<path d="M260 95H340L335 160Q410 205 375 300Q300 355 225 300Q190 205 265 160Z" fill="${P}"/><ellipse cx="300" cy="95" rx="40" ry="12" fill="${A}"/>` : `<path d="M300 95L190 220H410Z" fill="${A}"/><path d="M300 220V340M230 340H370" stroke="${I}" stroke-width="14" stroke-linecap="round"/>`}`;
+                } else if (kind === "food") {
+                    shapes = `<circle cx="300" cy="210" r="164" fill="${B}" stroke="${P}" stroke-width="3"/><circle cx="300" cy="210" r="130" fill="${A}" opacity=".25"/>${Array.from(
+                        { length: 14 },
+                        (_, i) => {
+                            let a = i * 2.4;
+                            return `<ellipse cx="${300 + Math.cos(a) * (55 + i * 4)}" cy="${210 + Math.sin(a) * (55 + i * 3)}" rx="30" ry="14" transform="rotate(${i * 42} ${300 + Math.cos(a) * (55 + i * 4)} ${210 + Math.sin(a) * (55 + i * 3)})" fill="${i % 3 === 0 ? A : P}" opacity="${0.65 + (i % 3) * 0.12}"/>`;
+                        },
+                    ).join(
+                        "",
+                    )}<circle cx="300" cy="210" r="46" fill="${A}"/><path d="M270 190Q310 145 340 215Q295 240 270 190" fill="${P}"/>`;
+                } else if (kind === "house" || kind === "city") {
+                    shapes = `<path d="M70 335L300 205 530 335 300 405Z" fill="${A}" opacity=".45"/>${(kind ===
+                    "city"
+                        ? [
+                              [125, 150, 90, 170],
+                              [235, 80, 95, 240],
+                              [350, 125, 100, 195],
+                          ]
+                        : [[135, 170, 320, 150]]
+                    )
+                        .map(
+                            ([x, y, w, h]) =>
+                                `<path d="M${x} ${y}h${w}v${h}h-${w}Z" fill="${P}"/><path d="M${x + w} ${y}l45 -25v${h}l-45 25Z" fill="${I}" opacity=".65"/><path d="M${x} ${y}l45 -25h${w}l-45 25Z" fill="${A}"/>${Array.from({ length: Math.floor(h / 36) }, (_, j) => Array.from({ length: Math.floor(w / 37) }, (_, k) => `<rect x="${x + 12 + k * 37}" y="${y + 12 + j * 36}" width="19" height="23" rx="2" fill="${S}" opacity=".8"/>`).join("")).join("")}`,
+                        )
+                        .join("")}`;
+                } else if (kind === "books" || kind === "editorial") {
+                    shapes = `<g transform="rotate(-12 300 210)"><rect x="140" y="85" width="210" height="270" rx="5" fill="${P}"/><rect x="265" y="55" width="190" height="260" rx="5" fill="${A}"/><circle cx="360" cy="155" r="62" fill="${B}" opacity=".7"/><path d="M300 250H420M300 265H385" stroke="${I}" stroke-width="5"/></g>`;
+                } else if (kind === "portfolio") {
+                    shapes = `<rect x="110" y="70" width="370" height="280" rx="12" fill="${P}"/><rect x="132" y="94" width="326" height="232" rx="5" fill="${B}"/><circle cx="290" cy="195" r="77" fill="${A}"/><path d="M200 265L290 130 385 265Z" fill="${P}"/><rect x="170" y="116" width="65" height="7" fill="${I}"/><rect x="170" y="285" width="260" height="7" fill="${I}" opacity=".25"/>`;
+                } else {
+                    shapes = `<g transform="rotate(${index * 17} 300 210)"><circle cx="285" cy="210" r="145" fill="${P}"/><rect x="270" y="60" width="130" height="300" rx="65" fill="${A}" transform="rotate(38 335 210)"/><circle cx="245" cy="175" r="64" fill="${S}"/><path d="M80 320Q300 25 520 320" fill="none" stroke="${I}" stroke-width="3"/></g>`;
+                }
+                return `<div class="art"><svg viewBox="0 0 600 420" role="img" aria-label="Minh họa ${esc(kind)}">${base}${shapes}</svg></div>`;
+            }
+            function siteHeader(t) {
+                let n = state.nav === "auto" ? t.layout : state.nav,
+                    links = t.nav
+                        .map(
+                            (x, i) =>
+                                `<a href="#${i === 0 ? "features" : i === 1 ? "details" : i === 2 ? "contact" : "faq"}">${esc(x)}</a>`,
+                        )
+                        .join("");
+                let menu = `<details class="mobile-nav"><summary aria-label="Open navigation">☰</summary><div class="navpop">${links}<a href="#contact">${t.cta}</a></div></details>`;
+                return `<header class="sitehead ${n}"><a class="sitebrand" href="#hero">${t.brand}</a><nav class="nav">${
+                    n === "megamenu"
+                        ? `<details><summary>${t.nav[0]} ▾</summary><div class="navpop">${t.cards.map((x) => `<a href="#features">${x}</a>`).join("")}<a href="#details">View all →</a></div></details>${t.nav
+                              .slice(1)
+                              .map(
+                                  (x, i) =>
+                                      `<a href="#${i ? "contact" : "details"}">${x}</a>`,
+                              )
+                              .join("")}`
+                        : links
+                }</nav><div class="right">${t.id === "shop" ? '<button class="cart" data-cart>Bag (0)</button>' : `<a href="#contact" class="sitebtn">${t.cta} ↗</a>`}${n === "minimal" ? `<details><summary>Menu ☰</summary><div class="navpop">${links}</div></details>` : menu}</div></header>`;
+            }
+            function renderPreview() {
+                let t =
+                        templates.find((t) => t.id === state.template) ||
+                        templates[0],
+                    p = $("preview"),
+                    v = theme();
+                for (let [k, c] of Object.entries(v))
+                    p.style.setProperty("--" + k, c);
+                p.style.setProperty("--on", fg(v.primary));
+                p.style.setProperty("--on-accent", fg(v.accent));
+                let extraColor = state.colors.find(
+                    (c) => !Object.values(v).includes(c.hex),
+                );
+                p.style.setProperty("--extra", extraColor?.hex || v.accent);
+                for (let [r, key] of [
+                    ["heading", "head"],
+                    ["body", "body"],
+                ]) {
+                    let f = state.fonts[r];
+                    p.style.setProperty("--" + key, cssFamily(f));
+                    p.style.setProperty(
+                        r === "heading" ? "--hw" : "--bw",
+                        f.weight || 400,
+                    );
+                    p.style.setProperty(
+                        r === "heading" ? "--ha" : "--ba",
+                        Object.entries(f.axes || {})
+                            .map(([k, v]) => `"${k}" ${Number(v)}`)
+                            .join(", ") || "normal",
+                    );
+                }
+                p.style.fontVariationSettings = "var(--ba,normal)";
+                for (let k of ["hs", "bs", "tracking", "leading"])
+                    p.style.setProperty(
+                        "--" + k,
+                        k === "tracking" ? state[k] + "em" : state[k],
+                    );
+                p.style.setProperty(
+                    "--hstyle",
+                    state.fonts.heading.style || "normal",
+                );
+                p.style.setProperty(
+                    "--bstyle",
+                    state.fonts.body.style || "normal",
+                );
+                $("frame").className = "frame " + state.device;
+                $("device").textContent =
+                    "▣ " +
+                    state.device[0].toUpperCase() +
+                    state.device.slice(1);
+                $("address").textContent = "preview / " + t.id;
+                $("template").value = t.id;
+                let layoutKey = t.id + "|" + state.nav;
+                if (p.dataset.layout === layoutKey) return;
+                p.dataset.layout = layoutKey;
+                p.dataset.template = t.id;
+                let shop = t.id === "shop",
+                    restaurant = t.id === "restaurant",
+                    blog = t.id === "blog",
+                    project = [
+                        "agency",
+                        "portfolio",
+                        "realestate",
+                        "travel",
+                        "game",
+                        "education",
+                        "event",
+                    ].includes(t.id),
+                    center = ["agency", "event", "game"].includes(t.id),
+                    detail = shop
+                        ? "Designed to last. Made to be loved."
+                        : restaurant
+                          ? "Good ingredients. Great company."
+                          : blog
+                            ? "A little good reading in your inbox."
+                            : "A thoughtful experience, from start to finish.";
+                let descs = shop
+                    ? [
+                          "Natural materials, timeless form.",
+                          "A small ritual for everyday moments.",
+                          "A little light for your favorite corner.",
+                          "Simple, useful and beautifully made.",
+                      ]
+                    : restaurant
+                      ? [
+                            "Fresh herbs, seasonal vegetables, house dressing.",
+                            "Made fresh, served with a seasonal sauce.",
+                            "A sweet ending to a good evening.",
+                        ]
+                      : [
+                            "Thoughtfully considered, down to the smallest detail.",
+                            "A fresh perspective with a focus on what matters.",
+                            "Built around real needs, with room to grow.",
+                        ];
+                p.innerHTML =
+                    siteHeader(t) +
+                    `<section id="hero" class="hero ${center ? "centered" : ""} ${blog ? "editorial" : ""}"><div class="copy"><span class="eyebrow">${t.tag}</span><h1>${t.title.replace("\n", "<br>")}</h1><p style="max-width:530px">${t.desc}</p><div class="buttons"><a class="sitebtn" href="#${shop || restaurant || blog ? "features" : "contact"}">${t.cta} ↗</a><a class="sitebtn alt" href="#details">${t.alt} →</a></div><p class="note" style="margin-top:17px">${shop ? "Free shipping on orders over $100" : restaurant ? "Open Tuesday – Sunday · 11 am – 10 pm" : t.id === "saas" ? "No credit card required · Cancel anytime" : t.id === "event" ? "Early bird registration is now open" : "Discover more at your own pace."}</p></div>${art(t.art)}</section><div class="strip"><small class="note">${shop ? "MADE WITH CARE" : restaurant ? "OUR PHILOSOPHY" : blog ? "TOPICS WE LOVE" : "GOOD THINGS GROW TOGETHER"}</small>${(shop ? ["Natural materials", "Made to last", "Small batches"] : restaurant ? ["Local", "Seasonal", "Handmade"] : blog ? ["Culture", "Design", "Living", "Ideas"] : ["Layers.", "Sisyphus", "Catalog", "Quotient", "Northstar"]).map((x) => `<span>${x}</span>`).join("")}</div><section class="section" id="features"><div class="sectiontop"><div><span class="eyebrow">${shop ? "The collection" : blog ? "Latest stories" : "Discover more"}</span><h2>${t.section}</h2></div><a class="sitebtn alt" href="#details">View all ↗</a></div><div class="cards ${shop ? "productgrid" : ""}">${t.cards.map((x, i) => `<article class="item">${shop || restaurant || blog || project ? art(t.art, i + 1) : `<div class="glyph">${["◈", "↗", "✦"][i % 3]}</div>`}<span class="tag">${shop ? (i === 0 ? "Bestseller" : "New collection") : restaurant ? "Seasonal" : blog ? "5 min read" : t.id === "event" ? "Day " + (i + 1) : "0" + (i + 1) + " / Featured"}</span><h3>${x}</h3><p>${descs[i % descs.length]}</p>${shop ? `<div class="dashhead"><b>$${[149, 38, 89, 119][i]}.00</b><button class="sitebtn alt" data-buy>Add +</button></div>` : restaurant ? `<b>$${[14, 22, 9][i]}.00</b>` : `<a href="#details" style="color:var(--primary);font-weight:650">Learn more →</a>`}</article>`).join("")}</div></section><section class="section tint split" id="details">${art(t.art, 2)}<div><span class="eyebrow">Our approach</span><h2>${detail}</h2><p>${t.desc} We believe the best things are made with intention, care and a little curiosity.</p><div class="outline"><b>01 / Made for real life</b><p style="margin:8px 0 0">Simple details make all the difference.</p></div><div class="buttons"><a class="sitebtn" href="#contact">${t.alt} →</a></div></div></section>${["saas", "finance", "education", "event"].includes(t.id) ? `<section class="section"><div class="sectiontop"><div><span class="eyebrow">Find your fit</span><h2>Simple, flexible pricing.</h2></div></div><div class="cards">${["Starter", "Plus", "Premium"].map((x, i) => `<article class="item" style="${i === 1 ? "border:2px solid var(--primary)" : ""}"><span class="tag">${i === 1 ? "Most popular" : "Plan " + (i + 1)}</span><h3>${x}</h3><div class="price">$${[0, 19, 49][i]} <small class="note" style="font-size:12px">/ month</small></div><p>Everything you need to get started.</p><p>✓ Essential features<br>✓ Personal support<br>✓ Flexible access</p><a href="#contact" class="sitebtn ${i === 1 ? "" : "alt"}">Choose plan</a></article>`).join("")}</div></section>` : ""}<section class="quote"><span class="eyebrow" style="color:inherit">Kind words</span><h2>“A refreshingly thoughtful experience. It just feels right.”</h2><p>— Jamie Chen, happy ${restaurant ? "guest" : "customer"}</p></section><section class="section split" id="faq"><div><span class="eyebrow">A few answers</span><h2>Frequently asked questions.</h2><p>Still curious? We would love to hear from you.</p></div><div class="faq">${["How does it work?", "What makes you different?", "How can I get in touch?"].map((q) => `<details><summary>${q}</summary><p>We make it simple to get started. Explore the options above or contact our team for more information.</p></details>`).join("")}</div></section><section class="section tint" id="contact"><div class="split"><div><span class="eyebrow">Keep in touch</span><h2>Good things are coming.</h2><p>Get the latest news, updates and a little inspiration in your inbox.</p></div><form class="newsletter" id="newsletter"><input type="email" required placeholder="Your email address" aria-label="Email"><button class="sitebtn">Subscribe →</button></form></div></section><footer class="foot"><div><span class="sitebrand">${t.brand}</span><p>${t.desc}</p><small class="note">© 2026 ${t.brand} · Demo website</small></div>${["Explore", "Company", "Follow us"].map((x, i) => `<div><b>${x}</b>${(i === 0 ? t.nav : i === 1 ? ["About", "Contact", "Privacy"] : ["Instagram", "LinkedIn", "Newsletter"]).map((y) => `<a href="#${i ? "contact" : "features"}">${y}</a>`).join("")}</div>`).join("")}</footer>`;
+                let cart = 0;
+                p.querySelectorAll("[data-buy]").forEach(
+                    (b) =>
+                        (b.onclick = () => {
+                            cart++;
+                            p.querySelector("[data-cart]").textContent =
+                                "Bag (" + cart + ")";
+                            toast("Đã thêm vào túi (demo)");
+                        }),
+                );
+                p.querySelector("[data-cart]")?.addEventListener("click", () =>
+                    toast(`Túi hàng: ${cart} sản phẩm (demo)`),
+                );
+                p.querySelector("#newsletter").onsubmit = (e) => {
+                    e.preventDefault();
+                    toast("Đăng ký thành công (demo)");
+                    e.target.reset();
+                };
+            }
+            function cssFamily(f) {
+                let n = String(f.family || "system-ui").replace(/["\\\n]/g, "");
+                return f.system &&
+                    ["system-ui", "serif", "sans-serif", "monospace"].includes(
+                        n,
+                    )
+                    ? n
+                    : `"${n}", ${f.category === "serif" ? "Georgia, serif" : f.category === "monospace" ? "monospace" : "system-ui, sans-serif"}`;
+            }
+            function render() {
+                renderPalette();
+                renderPreview();
+                $("fonts").textContent =
+                    "Aa " +
+                    (state.fonts.heading.family === state.fonts.body.family
+                        ? state.fonts.heading.family
+                        : "Fonts");
+            }
+            function panel(title, html) {
+                $("panel").hidden = false;
+                $("panel").innerHTML =
+                    `<div class="panelhead"><h2>${title}</h2><button class="tool icon" id="closePanel" aria-label="Đóng">×</button></div>${html}`;
+                $("closePanel").onclick = closePanel;
+            }
+            function closePanel() {
+                $("panel").hidden = true;
+                panelType = "";
+            }
+            function showPanel(type) {
+                panelType = type;
+                if (type === "menu") {
+                    panel(
+                        "Menu",
+                        `<div class="sectionlabel">Website preview</div><div class="templategrid">${templates.map((t) => `<button class="tool ${t.id === state.template ? "active" : ""}" data-template="${t.id}">${t.name}</button>`).join("")}</div><div class="field"><label>Navigation</label><select id="navLayout">${[
+                            ["auto", "Theo mẫu"],
+                            ["standard", "Logo trái + links + CTA"],
+                            ["center", "Logo giữa"],
+                            ["pill", "Floating pill"],
+                            ["megamenu", "Mega menu"],
+                            ["minimal", "Menu ba gạch"],
+                        ]
+                            .map(
+                                ([v, n]) =>
+                                    `<option value="${v}" ${v === state.nav ? "selected" : ""}>${n}</option>`,
+                            )
+                            .join(
+                                "",
+                            )}</select></div><div class="row">${["desktop", "tablet", "mobile"].map((x) => `<button class="tool" data-device="${x}">${x}</button>`).join("")}</div><div class="sectionlabel">Thiết lập</div><div class="row"><button class="tool" id="reset">Khôi phục mặc định</button><button class="tool" id="copyCSS">Sao chép CSS</button><button class="tool" id="copyJSON">Sao chép JSON</button><button class="tool" id="redo">Redo</button></div><p class="status">Thay đổi được lưu tự động trên trình duyệt. Các trang mẫu là giao diện demo, không kết nối backend.</p>`,
+                    );
+                    $("panel")
+                        .querySelectorAll("[data-template]")
+                        .forEach(
+                            (b) =>
+                                (b.onclick = () => {
+                                    update(
+                                        () =>
+                                            (state.template =
+                                                b.dataset.template),
+                                    );
+                                    closePanel();
+                                }),
+                        );
+                    $("navLayout").onchange = (e) =>
+                        update(() => (state.nav = e.target.value));
+                    $("panel")
+                        .querySelectorAll("[data-device]")
+                        .forEach(
+                            (b) =>
+                                (b.onclick = () => {
+                                    update(
+                                        () => (state.device = b.dataset.device),
+                                    );
+                                    closePanel();
+                                }),
+                        );
+                    $("reset").onclick = () => {
+                        if (confirm("Khôi phục màu và font mặc định?")) {
+                            update(() => {
+                                state.colors = defaults.map(make);
+                                state.roles = {};
+                                state.fonts = {
+                                    heading: {
+                                        family: "Georgia",
+                                        id: "system-georgia",
+                                        system: true,
+                                        category: "serif",
+                                        weight: 700,
+                                    },
+                                    body: {
+                                        family: "system-ui",
+                                        id: "system-ui",
+                                        system: true,
+                                        weight: 400,
+                                    },
+                                };
+                                state.hs = state.bs = 1;
+                                state.tracking = -0.035;
+                                state.leading = 1.5;
+                                state.mode = "auto";
+                                state.method = "harmony";
+                                state.nav = "auto";
+                            });
+                            closePanel();
+                        }
+                    };
+                    $("copyCSS").onclick = () =>
+                        copy(
+                            ":root {\n" +
+                                Object.entries(theme())
+                                    .map(([k, v]) => `  --${k}: ${v};`)
+                                    .join("\n") +
+                                `\n  --font-heading: ${cssFamily(state.fonts.heading)};\n  --font-body: ${cssFamily(state.fonts.body)};\n}`,
+                        );
+                    $("copyJSON").onclick = () =>
+                        copy(JSON.stringify(state, null, 2));
+                    $("redo").onclick = () => undo(true);
+                } else if (type === "palette") {
+                    panel(
+                        "Quick palette",
+                        `<div class="field"><label>Phối màu</label><select id="method">${[
+                            ["harmony", "Harmonious"],
+                            ["mono", "Monochromatic"],
+                            ["analog", "Analogous"],
+                            ["complement", "Complementary"],
+                            ["triad", "Triadic"],
+                            ["random", "Random hue"],
+                        ]
+                            .map(
+                                ([v, n]) =>
+                                    `<option value="${v}" ${state.method === v ? "selected" : ""}>${n}</option>`,
+                            )
+                            .join(
+                                "",
+                            )}</select></div><div class="field"><label>Theme</label><select id="mode">${["auto", "light", "dark"].map((x) => `<option ${state.mode === x ? "selected" : ""}>${x}</option>`).join("")}</select></div><div class="field"><input id="pasteColors" placeholder="#F8F7F2, #172B25, #286B55"><button class="tool" id="importColors">Nhập</button></div><div class="row"><button class="tool" id="copyColors">Sao chép HEX</button><button class="tool" id="reverseColors">Đảo màu</button><button class="tool" id="redo">Redo</button></div><div class="sectionlabel">Gán vai trò (tùy chọn)</div><div class="rolegrid">${Object.keys(
+                            theme(),
+                        )
+                            .map(
+                                (k) =>
+                                    `<label>${k}<select data-role="${k}"><option value="">Tự động</option>${state.colors.map((c) => `<option value="${c.id}" ${state.roles[k] === c.id ? "selected" : ""}>${c.hex}</option>`).join("")}</select></label>`,
+                            )
+                            .join(
+                                "",
+                            )}</div><div class="status">Contrast chữ/nền: ${contrast(theme().ink, theme().bg).toFixed(2)}:1 · CTA: ${contrast(theme().primary, fg(theme().primary)).toFixed(2)}:1</div><div class="sectionlabel">Bảng màu mẫu</div>${preset.map((p, i) => `<button class="palettepreset" data-preset="${i}" title="Áp dụng preset ${i + 1}">${p.map((c) => `<span style="background:${c}"></span>`).join("")}</button>`).join("")}`,
+                    );
+                    $("method").onchange = (e) =>
+                        update(() => (state.method = e.target.value));
+                    $("mode").onchange = (e) => {
+                        update(() => (state.mode = e.target.value));
+                        showPanel("palette");
+                    };
+                    $("importColors").onclick = () => {
+                        let a =
+                            $("pasteColors").value.match(
+                                /#[\da-f]{6}\b|#[\da-f]{3}\b/gi,
+                            ) || [];
+                        if (a.length < 2)
+                            return toast("Nhập ít nhất hai mã HEX");
+                        applyColors(a.map(colorParse));
+                    };
+                    $("copyColors").onclick = () =>
+                        copy(state.colors.map((c) => c.hex).join(", "));
+                    $("reverseColors").onclick = () => {
+                        update(() => {
+                            let rev = state.colors
+                                    .filter((c) => !c.locked)
+                                    .reverse(),
+                                j = 0;
+                            state.colors = state.colors.map((c) =>
+                                c.locked ? c : rev[j++],
+                            );
+                        });
+                        showPanel("palette");
+                    };
+                    $("redo").onclick = () => undo(true);
+                    $("panel")
+                        .querySelectorAll("[data-role]")
+                        .forEach(
+                            (s) =>
+                                (s.onchange = () => {
+                                    update(
+                                        () =>
+                                            (state.roles[s.dataset.role] =
+                                                s.value),
+                                    );
+                                    showPanel("palette");
+                                }),
+                        );
+                    $("panel")
+                        .querySelectorAll("[data-preset]")
+                        .forEach(
+                            (b) =>
+                                (b.onclick = () =>
+                                    applyColors(
+                                        preset[+b.dataset.preset].map(
+                                            colorParse,
+                                        ),
+                                    )),
+                        );
+                } else if (type === "color") {
+                    let c = state.colors.find((c) => c.id === activeColor);
+                    if (!c) return closePanel();
+                    let q = lab(c.hex),
+                        C = Math.hypot(q[1], q[2]),
+                        H =
+                            ((Math.atan2(q[2], q[1]) * 180) / Math.PI + 360) %
+                            360;
+                    panel(
+                        "Chỉnh màu",
+                        `<div class="field"><input type="color" id="picker" value="${c.hex}"><input id="hexInput" value="${c.hex}" placeholder="HEX / RGB / HSL / OKLCH"><button class="tool" id="setColor">Apply</button></div><div class="field"><label>Lightness</label><input type="range" id="cl" min="0" max="1" step=".005" value="${q[0]}"></div><div class="field"><label>Chroma</label><input type="range" id="cc" min="0" max=".35" step=".005" value="${C}"></div><div class="field"><label>Hue</label><input type="range" id="ch" min="0" max="360" value="${H}"></div><div class="sectionlabel">Shades</div><div class="row">${[
+                            0.12, 0.23, 0.34, 0.45, 0.56, 0.67, 0.78, 0.89,
+                            0.96,
+                        ]
+                            .map((L) => {
+                                let h = lch(L, C, H);
+                                return `<button class="tool" data-shade="${h}" style="background:${h};color:${fg(h)};padding:8px" title="${h}">●</button>`;
+                            })
+                            .join(
+                                "",
+                            )}</div><div class="row" style="margin-top:12px"><button class="tool" id="copyOne">Copy HEX</button><button class="tool" id="randomOne">Random</button></div><p class="status">RGB ${rgb(c.hex).join(", ")} · OKLCH ${q[0].toFixed(3)} ${C.toFixed(3)} ${H.toFixed(1)}</p>`,
+                    );
+                    let set = (h, refresh = true) => {
+                        if (!h) return toast("Màu không hợp lệ");
+                        update(() => (c.hex = h));
+                        if (refresh) showPanel("color");
+                    };
+                    $("picker").onchange = (e) =>
+                        set(e.target.value.toUpperCase());
+                    $("setColor").onclick = () =>
+                        set(colorParse($("hexInput").value));
+                    $("hexInput").onkeydown = (e) => {
+                        if (e.key === "Enter") $("setColor").click();
+                    };
+                    for (let id of ["cl", "cc", "ch"]) {
+                        $(id).oninput = () => {
+                            c.hex = lch(
+                                +$("cl").value,
+                                +$("cc").value,
+                                +$("ch").value,
+                            );
+                            $("picker").value = c.hex;
+                            $("hexInput").value = c.hex;
+                            render();
+                        };
+                        $(id).onpointerdown = snap;
+                        $(id).onchange = () => {
+                            save();
+                            showPanel("color");
+                        };
+                    }
+                    $("panel")
+                        .querySelectorAll("[data-shade]")
+                        .forEach(
+                            (b) => (b.onclick = () => set(b.dataset.shade)),
+                        );
+                    $("copyOne").onclick = () => copy(c.hex);
+                    $("randomOne").onclick = () =>
+                        set(
+                            lch(
+                                0.4 + Math.random() * 0.4,
+                                0.16,
+                                Math.random() * 360,
+                            ),
+                        );
+                } else if (type === "fonts") fontPanel();
+            }
+            function applyColors(arr) {
+                update(() => {
+                    let out = state.colors.filter((c) => c.locked),
+                        i = 0;
+                    let n = Math.max(
+                        arr.length,
+                        state.colors.reduce(
+                            (m, c, j) => (c.locked ? j + 1 : m),
+                            0,
+                        ),
+                    );
+                    out = [];
+                    for (let j = 0; j < Math.min(20, n); j++) {
+                        let old = state.colors[j];
+                        out.push(
+                            old?.locked
+                                ? old
+                                : make(arr[i++] || old?.hex || arr[0]),
+                        );
+                    }
+                    state.colors = out;
+                    state.roles = Object.fromEntries(
+                        Object.entries(state.roles).filter(([k, id]) =>
+                            out.some((c) => c.id === id),
+                        ),
+                    );
+                });
+                showPanel("palette");
+            }
+            const systems = [
+                {
+                    id: "system-ui",
+                    family: "system-ui",
+                    system: true,
+                    category: "sans-serif",
+                },
+                {
+                    id: "system-georgia",
+                    family: "Georgia",
+                    system: true,
+                    category: "serif",
+                },
+                {
+                    id: "system-arial",
+                    family: "Arial",
+                    system: true,
+                    category: "sans-serif",
+                },
+                {
+                    id: "system-mono",
+                    family: "monospace",
+                    system: true,
+                    category: "monospace",
+                },
+                {
+                    id: "system-times",
+                    family: "Times New Roman",
+                    system: true,
+                    category: "serif",
+                },
+            ];
+            const fallbackNames =
+                "Inter|Be Vietnam Pro|Roboto|Open Sans|Montserrat|Poppins|Nunito|DM Sans|Manrope|Outfit|Plus Jakarta Sans|Space Grotesk|Work Sans|Lato|Raleway|Oswald|Playfair Display|Lora|Merriweather|Cormorant Garamond|Libre Baskerville|Bebas Neue|Anton|Fredoka|Baloo 2|Quicksand|Rubik|Noto Sans|Noto Serif|JetBrains Mono|Roboto Mono|Space Mono|IBM Plex Mono|Fira Code|Source Sans 3|Source Serif 4|Barlow|Archivo|Sora|Lexend|Urbanist|Jost|Bricolage Grotesque|Newsreader|Fraunces|Unbounded|Geist|Geist Mono|Orbitron|Rajdhani|Exo 2|Cinzel|VT323|Press Start 2P|Pacifico|Dancing Script|Caveat|Comfortaa|Mulish|Karla|Cabin|PT Sans|PT Serif|Bitter|Alegreya|Spectral|Vollkorn|Roboto Slab|Righteous|Chakra Petch|IBM Plex Sans|Figtree|Onest|Readex Pro|Red Hat Display|Libre Franklin|Public Sans|Asap|Signika|Tinos|Arimo|Mona Sans|Hanken Grotesk|Gabarito|Yeseva One|Alfa Slab One|Lilita One|Bangers|Pixelify Sans|Silkscreen|Inconsolata|Ubuntu|Sarabun|Saira|Teko|Kanit|DM Serif Display|DM Serif Text|Bodoni Moda|Prata|Instrument Serif|Instrument Sans|Albert Sans|Atkinson Hyperlegible|Assistant|Afacad".split(
+                    "|",
+                );
+            let catalog = fallbackNames.map((family) => ({
+                family,
+                id: family.toLowerCase().replaceAll(" ", "-"),
+                category: /Mono|Code|Inconsolata/.test(family)
+                    ? "monospace"
+                    : /Serif|Lora|Merriweather|Garamond|Baskerville|Bitter|Bodoni|Prata|Cinzel|Playfair|Slab|Spectral|Vollkorn|Newsreader|Fraunces/.test(
+                            family,
+                        )
+                      ? "serif"
+                      : /Script|Caveat|Pacifico/.test(family)
+                        ? "handwriting"
+                        : "sans-serif",
+            }));
+            let catalogState = "Danh sách gợi ý · đang chờ Fontsource",
+                catalogStarted = false,
+                imported = [],
+                loaded = new Map(),
+                metadata = new Map(),
+                favorites = [];
+            try {
+                favorites = JSON.parse(
+                    localStorage.getItem("chroma-font-fav") || "[]",
+                );
+                let c = JSON.parse(
+                    localStorage.getItem("chroma-font-catalog") || "null",
+                );
+                if (Array.isArray(c) && c.length) {
+                    catalog = c;
+                    catalogState = "Danh mục Fontsource đã lưu";
+                }
+            } catch (e) {}
+            let fontFilters = {
+                q: "",
+                category: "all",
+                vi: false,
+                vf: false,
+                fav: false,
+                page: 0,
+                sample: "Thiết kế đẹp, trải nghiệm tốt.",
+            };
+            let pending = 0;
+            async function getJSON(url) {
+                let ctl = new AbortController(),
+                    timer = setTimeout(() => ctl.abort(), 12000);
+                try {
+                    let r = await fetch(url, { signal: ctl.signal });
+                    if (!r.ok) throw Error("HTTP " + r.status);
+                    return await r.json();
+                } finally {
+                    clearTimeout(timer);
+                }
+            }
+            async function fetchCatalog() {
+                if (catalogStarted) return;
+                catalogStarted = true;
+                try {
+                    let c = await getJSON(
+                        "https://api.fontsource.org/v1/fonts",
+                    );
+                    if (!Array.isArray(c) || !c.length)
+                        throw Error("Danh mục rỗng");
+                    catalog = c;
+                    catalogState = `${c.length} font từ Fontsource`;
+                    try {
+                        localStorage.setItem(
+                            "chroma-font-catalog",
+                            JSON.stringify(c),
+                        );
+                    } catch (e) {}
+                } catch (e) {
+                    catalogState =
+                        "Offline / API chưa tải được · danh sách gợi ý";
+                }
+                if (panelType === "fonts") renderFontList();
+            }
+            async function loadFont(f) {
+                if (f.system || f.local) return f;
+                let key = f.id + ":" + !!f.variable;
+                if (loaded.has(key)) return loaded.get(key);
+                let task = (async () => {
+                    let n = f.family,
+                        link = document.createElement("link");
+                    link.rel = "stylesheet";
+                    link.href = `https://cdn.jsdelivr.net/fontsource/css/${encodeURIComponent(f.id)}${f.variable ? ":vf" : ""}@latest/index.css`;
+                    await new Promise((resolve, reject) => {
+                        let tm = setTimeout(() => {
+                            link.remove();
+                            reject(Error("CDN timeout"));
+                        }, 12000);
+                        link.onload = () => {
+                            clearTimeout(tm);
+                            resolve();
+                        };
+                        link.onerror = () => {
+                            clearTimeout(tm);
+                            link.remove();
+                            reject(Error("Không tải được CDN"));
+                        };
+                        document.head.append(link);
+                    });
+                    let names = f.variable ? [n + " Variable", n] : [n];
+                    for (let family of names) {
+                        try {
+                            let faces = await Promise.race([
+                                document.fonts.load(
+                                    `400 18px "${family.replace(/["\\]/g, "")}"`,
+                                    "Hello Thiết kế",
+                                ),
+                                new Promise((_, reject) =>
+                                    setTimeout(
+                                        () => reject(Error("Font timeout")),
+                                        12000,
+                                    ),
+                                ),
+                            ]);
+                            if (faces.length) return { ...f, family };
+                        } catch (e) {}
+                    }
+                    link.remove();
+                    throw Error("Không tìm thấy font face");
+                })();
+                loaded.set(key, task);
+                try {
+                    return await task;
+                } catch (e) {
+                    loaded.delete(key);
+                    throw e;
+                }
+            }
+            async function useFont(f) {
+                let n = ++pending,
+                    role = roleTarget;
+                toast("Đang tải " + f.family + "…");
+                try {
+                    let result = await loadFont(f);
+                    if (n !== pending) return;
+                    let detail = f;
+                    if (!f.system && !f.local) {
+                        try {
+                            detail =
+                                metadata.get(f.id) ||
+                                (await getJSON(
+                                    "https://api.fontsource.org/v1/fonts/" +
+                                        encodeURIComponent(f.id),
+                                ));
+                            metadata.set(f.id, detail);
+                        } catch (e) {}
+                    }
+                    if (n !== pending) return;
+                    let applied = {
+                        ...detail,
+                        ...result,
+                        sourceFamily: f.family,
+                        weight: role === "heading" ? 700 : 400,
+                        style: "normal",
+                        axes: {},
+                    };
+                    if (detail.weights?.length)
+                        applied.weight = detail.weights.reduce((a, b) =>
+                            Math.abs(b - applied.weight) <
+                            Math.abs(a - applied.weight)
+                                ? b
+                                : a,
+                        );
+                    if (f.variable) {
+                        try {
+                            let d = await getJSON(
+                                "https://api.fontsource.org/v1/variable/" +
+                                    encodeURIComponent(f.id),
+                            );
+                            applied.axisInfo = d.axes;
+                            applied.axes = Object.fromEntries(
+                                Object.entries(d.axes || {}).map(([k, v]) => [
+                                    k,
+                                    +v.default,
+                                ]),
+                            );
+                        } catch (e) {}
+                    }
+                    if (n !== pending) return;
+                    update(() => (state.fonts[role] = applied));
+                    if (panelType === "fonts") fontPanel();
+                    toast("Đã áp dụng " + f.family);
+                } catch (e) {
+                    toast(
+                        "Không tải được " +
+                            f.family +
+                            " — giữ nguyên font hiện tại",
+                    );
+                }
+            }
+            function fontPanel() {
+                let f = state.fonts[roleTarget],
+                    weights = f.weights?.length
+                        ? f.weights
+                        : [100, 200, 300, 400, 500, 600, 700, 800, 900];
+                panel(
+                    "Fonts / Typography",
+                    `<div class="row"><button class="tool ${roleTarget === "heading" ? "primary" : ""}" data-fontrole="heading">Heading · ${esc(state.fonts.heading.family)}</button><button class="tool ${roleTarget === "body" ? "primary" : ""}" data-fontrole="body">Body · ${esc(state.fonts.body.family)}</button></div><div class="field"><input id="fontSearch" placeholder="Tìm font hoặc nhập tên" value="${esc(fontFilters.q)}"><button class="tool" id="loadNamed">Load</button></div><div class="field"><select id="fontCategory">${["all", "sans-serif", "serif", "display", "monospace", "handwriting"].map((x) => `<option ${x === fontFilters.category ? "selected" : ""}>${x}</option>`).join("")}</select><label style="min-width:0;white-space:nowrap"><input type="checkbox" id="fontVi" ${fontFilters.vi ? "checked" : ""}> VI</label><label style="min-width:0;white-space:nowrap"><input type="checkbox" id="fontVf" ${fontFilters.vf ? "checked" : ""}> VF</label><label style="min-width:0;white-space:nowrap"><input type="checkbox" id="fontFav" ${fontFilters.fav ? "checked" : ""}> ★</label></div><input id="fontSample" value="${esc(fontFilters.sample)}" placeholder="Nội dung mẫu"><div id="fontStatus" class="status"></div><div class="fontlist" id="fontList"></div><div class="field"><button class="tool" id="fontPrev">←</button><span id="fontPage" class="muted"></span><button class="tool" id="fontNext">→</button><span class="spacer"></span><a href="https://fontsource.org/" target="_blank" rel="noopener" class="muted">Fontsource ↗</a></div><div class="sectionlabel">Font riêng</div><div class="field"><input id="fontURL" placeholder="Fontsource URL hoặc WOFF2 / TTF URL"><button class="tool" id="fontImportURL">Nhập</button></div><div class="row"><button class="tool" id="fontUpload">↑ Tải / thả font</button><input type="file" id="fontFile" accept=".woff,.woff2,.ttf,.otf" multiple hidden><button class="tool" id="pairFonts">↻ Đổi cặp font</button></div><div class="sectionlabel">Typography · ${esc(roleTarget)}</div><div class="field"><label>Weight</label><select id="fontWeight">${weights.map((x) => `<option value="${x}" ${+x === +f.weight ? "selected" : ""}>${x}</option>`).join("")}</select><select id="fontStyle">${(f.styles?.length ? f.styles : ["normal", "italic"]).map((x) => `<option ${x === (f.style || "normal") ? "selected" : ""}>${x}</option>`).join("")}</select></div><div class="field"><label>Size</label><input type="range" id="fontScale" min=".65" max="1.6" step=".025" value="${state[roleTarget === "heading" ? "hs" : "bs"]}"></div><div class="field"><label>Tracking</label><input type="range" id="fontTracking" min="-.1" max=".15" step=".005" value="${state.tracking}"></div><div class="field"><label>Line height</label><input type="range" id="fontLeading" min="1" max="2.2" step=".05" value="${state.leading}"></div>${Object.entries(
+                        f.axisInfo || {},
+                    )
+                        .map(
+                            ([k, a]) =>
+                                `<div class="field"><label>${esc(k)}</label><input type="range" data-axis="${esc(k)}" min="${+a.min}" max="${+a.max}" step="${+a.step || 0.1}" value="${f.axes?.[k] ?? +a.default}"></div>`,
+                        )
+                        .join(
+                            "",
+                        )}<p class="status">${f.system ? "Font hệ thống" : f.local ? "Font nhập riêng" : f.subsets?.includes("vietnamese") ? "Có subset tiếng Việt" : f.subsets?.length ? "Không có subset tiếng Việt trong metadata" : "Chưa xác minh subset"}${f.variable ? " · Variable font" : ""}</p>`,
+                );
+                $("panel")
+                    .querySelectorAll("[data-fontrole]")
+                    .forEach(
+                        (b) =>
+                            (b.onclick = () => {
+                                roleTarget = b.dataset.fontrole;
+                                fontPanel();
+                            }),
+                    );
+                $("fontSearch").oninput = (e) => {
+                    fontFilters.q = e.target.value;
+                    fontFilters.page = 0;
+                    renderFontList();
+                };
+                $("fontSearch").onkeydown = (e) => {
+                    if (e.key === "Enter") $("loadNamed").click();
+                };
+                $("loadNamed").onclick = () => {
+                    let q = $("fontSearch").value.trim();
+                    if (!q) return;
+                    let found = [...systems, ...imported, ...catalog].find(
+                        (f) =>
+                            f.family.toLowerCase() === q.toLowerCase() ||
+                            f.id === q.toLowerCase(),
+                    );
+                    useFont(
+                        found || {
+                            id: q.toLowerCase().replace(/\s+/g, "-"),
+                            family: q,
+                        },
+                    );
+                };
+                for (let [id, k] of [
+                    ["fontCategory", "category"],
+                    ["fontVi", "vi"],
+                    ["fontVf", "vf"],
+                    ["fontFav", "fav"],
+                ])
+                    $(id).onchange = (e) => {
+                        fontFilters[k] =
+                            e.target.type === "checkbox"
+                                ? e.target.checked
+                                : e.target.value;
+                        fontFilters.page = 0;
+                        renderFontList();
+                    };
+                $("fontSample").oninput = (e) => {
+                    fontFilters.sample = e.target.value;
+                    renderFontList();
+                };
+                $("fontPrev").onclick = () => {
+                    fontFilters.page = Math.max(0, fontFilters.page - 1);
+                    renderFontList();
+                };
+                $("fontNext").onclick = () => {
+                    fontFilters.page++;
+                    renderFontList();
+                };
+                $("fontUpload").onclick = () => $("fontFile").click();
+                $("fontFile").onchange = async (e) => {
+                    for (let file of e.target.files)
+                        await addLocal(
+                            file.name.replace(/\.[^.]+$/, ""),
+                            await file.arrayBuffer(),
+                            file.name,
+                        );
+                };
+                $("fontImportURL").onclick = async () => {
+                    try {
+                        let u = new URL($("fontURL").value);
+                        if (!["https:", "http:"].includes(u.protocol))
+                            throw Error("URL không hợp lệ");
+                        if (
+                            u.hostname === "fontsource.org" &&
+                            u.pathname.startsWith("/fonts/")
+                        ) {
+                            let id = u.pathname.split("/")[2];
+                            let found = catalog.find((f) => f.id === id);
+                            return useFont(
+                                found || {
+                                    id,
+                                    family: id
+                                        .split("-")
+                                        .map(
+                                            (x) =>
+                                                x[0].toUpperCase() + x.slice(1),
+                                        )
+                                        .join(" "),
+                                },
+                            );
+                        }
+                        if (!/\.(woff2?|ttf|otf)$/i.test(u.pathname))
+                            throw Error("Cần URL file font trực tiếp");
+                        let r = await fetch(u.href);
+                        if (!r.ok) throw Error("HTTP " + r.status);
+                        await addLocal(
+                            decodeURIComponent(
+                                u.pathname.split("/").pop(),
+                            ).replace(/\.[^.]+$/, ""),
+                            await r.arrayBuffer(),
+                            u.href,
+                        );
+                    } catch (e) {
+                        toast("Không nhập được font: " + e.message);
+                    }
+                };
+                $("pairFonts").onclick = () => {
+                    let pairs = [
+                            [systems[1], systems[0]],
+                            [systems[0], systems[2]],
+                            [systems[4], systems[0]],
+                            [systems[2], systems[3]],
+                        ],
+                        pair = pairs[Math.floor(Math.random() * pairs.length)];
+                    update(() => {
+                        state.fonts.heading = { ...pair[0], weight: 700 };
+                        state.fonts.body = { ...pair[1], weight: 400 };
+                    });
+                    fontPanel();
+                };
+                $("fontWeight").onchange = (e) =>
+                    update(() => {
+                        f.weight = +e.target.value;
+                        if (f.axes && "wght" in f.axes) f.axes.wght = f.weight;
+                    });
+                $("fontStyle").onchange = (e) =>
+                    update(() => (f.style = e.target.value));
+                for (let [id, k] of [
+                    ["fontScale", roleTarget === "heading" ? "hs" : "bs"],
+                    ["fontTracking", "tracking"],
+                    ["fontLeading", "leading"],
+                ]) {
+                    $(id).onpointerdown = snap;
+                    $(id).oninput = (e) => {
+                        state[k] = +e.target.value;
+                        renderPreview();
+                        save();
+                    };
+                }
+                $("panel")
+                    .querySelectorAll("[data-axis]")
+                    .forEach((s) => {
+                        s.onpointerdown = snap;
+                        s.oninput = () => {
+                            f.axes[s.dataset.axis] = +s.value;
+                            if (s.dataset.axis === "wght") f.weight = +s.value;
+                            renderPreview();
+                            save();
+                        };
+                    });
+                $("panel").ondragover = (e) => {
+                    if (e.dataTransfer.types.includes("Files"))
+                        e.preventDefault();
+                };
+                $("panel").ondrop = async (e) => {
+                    if (panelType !== "fonts" || !e.dataTransfer.files.length)
+                        return;
+                    e.preventDefault();
+                    for (let f of e.dataTransfer.files)
+                        if (/\.(woff2?|ttf|otf)$/i.test(f.name))
+                            await addLocal(
+                                f.name.replace(/\.[^.]+$/, ""),
+                                await f.arrayBuffer(),
+                                f.name,
+                            );
+                };
+                renderFontList();
+                fetchCatalog();
+            }
+            function renderFontList() {
+                if (!$("fontList")) return;
+                let q = fontFilters.q.toLowerCase(),
+                    a = [...systems, ...imported, ...catalog].filter(
+                        (f) =>
+                            (!q ||
+                                f.family.toLowerCase().includes(q) ||
+                                f.id.includes(q)) &&
+                            (fontFilters.category === "all" ||
+                                f.category === fontFilters.category) &&
+                            (!fontFilters.vi ||
+                                f.subsets?.includes("vietnamese")) &&
+                            (!fontFilters.vf || f.variable) &&
+                            (!fontFilters.fav || favorites.includes(f.id)),
+                    );
+                let pages = Math.max(1, Math.ceil(a.length / 12));
+                fontFilters.page = clamp(fontFilters.page, 0, pages - 1);
+                $("fontStatus").textContent =
+                    catalogState + " · " + a.length + " kết quả";
+                $("fontPage").textContent =
+                    fontFilters.page + 1 + " / " + pages;
+                $("fontPrev").disabled = fontFilters.page === 0;
+                $("fontNext").disabled = fontFilters.page >= pages - 1;
+                let rows = a.slice(
+                    fontFilters.page * 12,
+                    fontFilters.page * 12 + 12,
+                );
+                $("fontList").innerHTML =
+                    rows
+                        .map(
+                            (f, i) =>
+                                `<div class="fontrow"><div class="sample" data-sample="${i}" style="font-family:${esc(cssFamily(f))}"><b>${esc(f.family)} ${f.variable ? "· VF" : ""} ${f.subsets?.includes("vietnamese") ? "· VI" : ""} ${!f.system && !f.local ? "· Aa để tải mẫu" : ""}</b><span>${esc(fontFilters.sample)}</span></div><button class="tool" data-preview="${i}" title="Tải mẫu chữ">Aa</button><button class="tool" data-fav="${i}" title="Yêu thích">${favorites.includes(f.id) ? "★" : "☆"}</button><button class="tool" data-apply="${i}">Apply</button></div>`,
+                        )
+                        .join("") ||
+                    '<div style="padding:14px">Không tìm thấy font phù hợp.</div>';
+                $("fontList")
+                    .querySelectorAll("[data-apply]")
+                    .forEach(
+                        (b) =>
+                            (b.onclick = () => useFont(rows[+b.dataset.apply])),
+                    );
+                $("fontList")
+                    .querySelectorAll("[data-preview]")
+                    .forEach(
+                        (b) =>
+                            (b.onclick = async () => {
+                                b.disabled = true;
+                                try {
+                                    let f = await loadFont(
+                                            rows[+b.dataset.preview],
+                                        ),
+                                        el = $("fontList")?.querySelector(
+                                            `[data-sample="${b.dataset.preview}"]`,
+                                        );
+                                    if (el) el.style.fontFamily = cssFamily(f);
+                                    b.textContent = "✓";
+                                } catch (e) {
+                                    toast("Không tải được mẫu font");
+                                } finally {
+                                    b.disabled = false;
+                                }
+                            }),
+                    );
+                $("fontList")
+                    .querySelectorAll("[data-fav]")
+                    .forEach(
+                        (b) =>
+                            (b.onclick = () => {
+                                let id = rows[+b.dataset.fav].id;
+                                favorites = favorites.includes(id)
+                                    ? favorites.filter((x) => x !== id)
+                                    : [...favorites, id];
+                                try {
+                                    localStorage.setItem(
+                                        "chroma-font-fav",
+                                        JSON.stringify(favorites),
+                                    );
+                                } catch (e) {}
+                                renderFontList();
+                            }),
+                    );
+            }
+            function db() {
+                return new Promise((resolve, reject) => {
+                    let r = indexedDB.open("chroma-studio-fonts", 1);
+                    r.onupgradeneeded = () =>
+                        r.result.createObjectStore("fonts", { keyPath: "id" });
+                    r.onsuccess = () => resolve(r.result);
+                    r.onerror = () => reject(r.error);
+                });
+            }
+            async function storeFont(f) {
+                try {
+                    let d = await db();
+                    await new Promise((res, rej) => {
+                        let t = d.transaction("fonts", "readwrite");
+                        t.objectStore("fonts").put(f);
+                        t.oncomplete = res;
+                        t.onerror = rej;
+                    });
+                    d.close();
+                } catch (e) {
+                    toast("Font chỉ lưu trong phiên hiện tại");
+                }
+            }
+            async function registerLocal(f) {
+                let face = new FontFace(f.family, f.bytes, {
+                    weight: "100 900",
+                });
+                await face.load();
+                document.fonts.add(face);
+                let { bytes, ...meta } = f;
+                imported.push(meta);
+                return meta;
+            }
+            async function addLocal(name, bytes, source) {
+                try {
+                    if (bytes.byteLength > 30 * 1024 * 1024)
+                        throw Error("Font quá 30 MB");
+                    let f = {
+                        id: "local-" + Math.random().toString(36).slice(2),
+                        family: name.replace(/["\\\n]/g, ""),
+                        local: true,
+                        category: "sans-serif",
+                        source,
+                        bytes,
+                    };
+                    let meta = await registerLocal(f);
+                    await useFont(meta);
+                    storeFont(f);
+                } catch (e) {
+                    toast("Font không hợp lệ hoặc không được hỗ trợ");
+                }
+            }
+            async function restoreFonts() {
+                try {
+                    let d = await db();
+                    let all = await new Promise((res, rej) => {
+                        let r = d
+                            .transaction("fonts")
+                            .objectStore("fonts")
+                            .getAll();
+                        r.onsuccess = () => res(r.result);
+                        r.onerror = rej;
+                    });
+                    d.close();
+                    for (let f of all)
+                        try {
+                            await registerLocal(f);
+                        } catch (e) {}
+                } catch (e) {}
+                for (let role of ["heading", "body"]) {
+                    let f = state.fonts[role];
+                    if (!f.system && !f.local) {
+                        try {
+                            await loadFont({
+                                ...f,
+                                family: f.sourceFamily || f.family,
+                            });
+                        } catch (e) {
+                            toast(
+                                "Font online chưa tải được, đang dùng fallback",
+                            );
+                        }
+                    }
+                }
+                renderPreview();
+            }
+            $("template").innerHTML = templates
+                .map((t) => `<option value="${t.id}">${t.name}</option>`)
+                .join("");
+            $("template").onchange = (e) =>
+                update(() => (state.template = e.target.value));
+            $("device").onclick = () =>
+                update(
+                    () =>
+                        (state.device = ["desktop", "tablet", "mobile"][
+                            (["desktop", "tablet", "mobile"].indexOf(
+                                state.device,
+                            ) +
+                                1) %
+                                3
+                        ]),
+                );
+            $("menu").onclick = () =>
+                panelType === "menu" ? closePanel() : showPanel("menu");
+            $("fonts").onclick = () =>
+                panelType === "fonts" ? closePanel() : showPanel("fonts");
+            $("paletteMore").onclick = () =>
+                panelType === "palette" ? closePanel() : showPanel("palette");
+            $("generate").onclick = generate;
+            $("undo").onclick = () => undo();
+            $("add").onclick = () =>
+                insert(
+                    state.colors.length,
+                    lch(0.55 + Math.random() * 0.3, 0.14, Math.random() * 360),
+                );
+            $("palette").onclick = (e) => {
+                let b = e.target.closest("button");
+                if (!b) return;
+                if (b.dataset.mix !== undefined) {
+                    let i = +b.dataset.mix;
+                    insert(
+                        i + 1,
+                        mix(state.colors[i].hex, state.colors[i + 1].hex),
+                    );
+                    return;
+                }
+                let id = b.closest(".swatch")?.dataset.id,
+                    c = state.colors.find((x) => x.id === id);
+                if (!c) return;
+                if (b.dataset.act === "lock")
+                    update(() => (c.locked = !c.locked));
+                if (b.dataset.act === "copy") copy(c.hex);
+                if (
+                    b.dataset.act === "remove" &&
+                    !c.locked &&
+                    state.colors.length > 2
+                )
+                    update(
+                        () =>
+                            (state.colors = state.colors.filter(
+                                (x) => x.id !== id,
+                            )),
+                    );
+                if (b.dataset.act === "edit") {
+                    activeColor = id;
+                    showPanel("color");
+                }
+            };
+            $("palette").ondragstart = (e) => {
+                let s = e.target.closest(".swatch");
+                if (!s) return;
+                dragId = s.dataset.id;
+                e.dataTransfer.setData("text/plain", dragId);
+                e.dataTransfer.effectAllowed = "move";
+            };
+            $("palette").ondragover = (e) => {
+                let s = e.target.closest(".swatch");
+                if (s && dragId) {
+                    e.preventDefault();
+                    s.classList.add("dragover");
+                }
+            };
+            $("palette").ondragleave = (e) =>
+                e.target.closest(".swatch")?.classList.remove("dragover");
+            $("palette").ondrop = (e) => {
+                let s = e.target.closest(".swatch");
+                if (!s || !dragId) return;
+                e.preventDefault();
+                let from = state.colors.findIndex((c) => c.id === dragId),
+                    to = state.colors.findIndex((c) => c.id === s.dataset.id);
+                if (from >= 0 && to >= 0 && from !== to)
+                    update(() => {
+                        let [c] = state.colors.splice(from, 1);
+                        state.colors.splice(to, 0, c);
+                    });
+                dragId = null;
+                renderPalette();
+            };
+            $("palette").ondragend = () => {
+                dragId = null;
+                renderPalette();
+            };
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") closePanel();
+                if (
+                    e.target.closest(
+                        "input,textarea,select,button,[contenteditable],summary,a",
+                    )
+                )
+                    return;
+                if (e.code === "Space" && !e.ctrlKey && !e.metaKey) {
+                    e.preventDefault();
+                    generate();
+                }
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+                    e.preventDefault();
+                    undo(e.shiftKey);
+                }
+            });
+            document.addEventListener("click", (e) => {
+                if (
+                    !$("panel").hidden &&
+                    !e
+                        .composedPath()
+                        .some(
+                            (el) =>
+                                el === $("panel") ||
+                                el === document.querySelector(".top"),
+                        )
+                )
+                    closePanel();
+            });
+            let extra = document.createElement("style");
+            extra.textContent =
+                ".preview h1,.preview h2,.preview h3,.preview .sitebrand{font-style:var(--hstyle,normal)}.preview{font-style:var(--bstyle,normal)}";
+            document.head.append(extra);
+            render();
+            restoreFonts();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,280 @@
+@layer components {
+  .demo-form {
+    display: grid;
+    align-items: start;
+    justify-items: start;
+    gap: 0.75rem;
+    margin-block: 0.75rem;
+  }
+
+  .demo-form label {
+    display: grid;
+    gap: 0.25rem;
+    max-inline-size: 100%;
+  }
+  .demo-form :where(input:not([type="radio"]), textarea) {
+    border: 1px solid currentColor;
+    border-radius: 0.25rem;
+    background: Canvas;
+    color: CanvasText;
+    padding: 0.45rem;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .demo-choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.75rem;
+  }
+
+  .booking-wheel {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.35;
+    border: var(--demo-rule);
+    border-radius: 50%;
+    background: radial-gradient(ellipse, transparent 35%, currentColor 180%);
+  }
+  .booking-wheel span {
+    display: block;
+    inline-size: 43%;
+    aspect-ratio: 1;
+    border: var(--demo-rule);
+    border-radius: 25% 25% 48% 48%;
+  }
+
+  .inbox-layout > * {
+    min-inline-size: 0;
+  }
+  .inbox-thread {
+    display: grid;
+    inline-size: 100%;
+    padding: 0.65rem 0.5rem;
+    text-align: start;
+    border-block-start: var(--demo-rule);
+  }
+  .inbox-thread[aria-current="true"] {
+    border-inline-start: 0.25rem solid currentColor;
+    padding-inline-start: 0.75rem;
+  }
+
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0.8rem;
+  }
+
+  .showcase-example {
+    padding: 0.75rem;
+    min-width: 0;
+  }
+  .showcase-stage {
+    min-inline-size: 0;
+    padding: 0.75rem;
+    border: var(--demo-rule);
+    border-radius: 0.4rem;
+  }
+
+  .showcase-stage :where(summary, button:not(.demo-action)) {
+    padding-inline: 0.3rem;
+  }
+
+  .showcase-stage :is([aria-current="page"], [aria-selected="true"]) {
+    box-shadow: inset 0 -2px currentColor;
+    font-weight: 700;
+  }
+  .showcase-stage[data-example-state="Hover"] {
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor 45%, transparent);
+  }
+  .showcase-stage[data-example-state="Active"] {
+    background: color-mix(in srgb, currentColor 15%, transparent);
+  }
+  .showcase-stage[data-example-state="Pressed"] {
+    box-shadow: inset 0 3px 0 color-mix(in srgb, currentColor 55%, transparent);
+  }
+  .showcase-stage[data-example-state="Focus"] {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  .showcase-stage[data-example-state="Selected"] {
+    border-inline-start-width: 4px;
+  }
+  .showcase-stage[data-example-state="Disabled"] {
+    opacity: 0.65;
+  }
+  .showcase-stage[data-example-state="Loading"] {
+    border-style: dashed;
+  }
+  .showcase-stage[data-example-state="Error"] {
+    border-block-start: 3px double currentColor;
+  }
+  .showcase-stage[data-example-state="Success"] {
+    border-block-start: 3px solid currentColor;
+  }
+
+  .showcase-state-note {
+    margin-block-start: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .showcase-nav {
+    margin-block-start: var(--demo-gap);
+    border-block-start: var(--demo-rule);
+  }
+  .showcase-float {
+    margin-inline-start: auto;
+    border-radius: 50%;
+  }
+  .showcase-choice,
+  .showcase-block {
+    display: block;
+  }
+  .showcase-choice input {
+    accent-color: currentColor;
+  }
+  .showcase-stage input[role="switch"] {
+    appearance: none;
+    inline-size: 2.2rem;
+    block-size: 1.15rem;
+    border: 1px solid currentColor;
+    border-radius: 1rem;
+    vertical-align: middle;
+    background: radial-gradient(circle at 25% 50%, currentColor 0.35rem, transparent 0.39rem);
+  }
+  .showcase-stage input[role="switch"]:checked {
+    background: radial-gradient(circle at 75% 50%, currentColor 0.35rem, transparent 0.39rem);
+  }
+  .showcase-card,
+  .showcase-notice {
+    padding: 0.75rem;
+    border: var(--demo-rule);
+  }
+  .showcase-badge,
+  .showcase-avatar {
+    padding: 0.25rem 0.5rem;
+    border: var(--demo-rule);
+    border-radius: 1rem;
+    font-size: 0.85em;
+  }
+  .showcase-divider {
+    border-block-start: var(--demo-rule);
+    margin-block: 0.35rem;
+  }
+  .showcase-tooltip [role="tooltip"] {
+    display: block;
+    visibility: hidden;
+    padding: 0.5rem;
+    border: var(--demo-rule);
+  }
+  .showcase-tooltip:not([data-dismissed="true"]):where(:hover, :focus-within) [role="tooltip"],
+  .showcase-tooltip [role="tooltip"][data-visible="true"] {
+    visibility: visible;
+  }
+
+  .showcase-popover,
+  .showcase-dialog {
+    --demo-rule: 1px solid color-mix(in srgb, currentColor 23%, transparent);
+    max-inline-size: min(30rem, calc(100vw - 2rem));
+    max-block-size: calc(100dvh - 2rem);
+    overflow: auto;
+    padding: 1rem;
+    margin: auto;
+    border: var(--demo-rule);
+    border-radius: 0.5rem;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .showcase-toast {
+    inset: auto 0 0 auto;
+    max-inline-size: calc(100vw - 1rem);
+    margin: 0.5rem;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .showcase-stage[data-context-state="false"][data-example-state="Hover"]
+    :where(button, input, summary, select, textarea):not(:disabled) {
+    filter: brightness(0.86);
+  }
+  .showcase-stage[data-context-state="false"][data-example-state="Pressed"]
+    :where(button, summary):not(:disabled) {
+    transform: translateY(2px);
+  }
+  .showcase-stage[data-context-state="false"][data-example-state="Active"]
+    :where(button, input, summary, select):not(:disabled) {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+  .showcase-stage[data-context-state="false"][data-example-state="Focus"]
+    :where(button, input, summary, select, textarea):not(:disabled) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .showcase-popover button {
+    display: block;
+  }
+  .showcase-dialog::backdrop {
+    background: color-mix(in srgb, black 55%, transparent);
+  }
+  .showcase-drawer {
+    inset: 0 0 0 auto;
+    margin: 0;
+    max-block-size: 100dvh;
+    height: 100%;
+    border-radius: 0;
+  }
+  .showcase-skeleton span {
+    display: block;
+    inline-size: 74%;
+    block-size: 0.65rem;
+    margin-block: 0.45rem;
+    border-radius: 1rem;
+    background: currentColor;
+    opacity: 0.28;
+  }
+  .showcase-skeleton span:last-child {
+    inline-size: 53%;
+  }
+  .showcase-spinner {
+    display: inline-block;
+    inline-size: 1.2rem;
+    block-size: 1.2rem;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase-spinner {
+      animation: showcase-spin 0.75s linear infinite;
+    }
+  }
+  @keyframes showcase-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  .showcase-chart-row {
+    display: grid;
+    inline-size: 100%;
+    text-align: start;
+  }
+  .showcase-scroll {
+    max-block-size: 5rem;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: currentColor transparent;
+  }
+  .showcase-scroll p {
+    padding: 0.3rem 0.25rem;
+  }
+
+  @container (min-width: 38rem) {
+    .inbox-layout {
+      display: grid;
+      grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr);
+    }
+  }
+}

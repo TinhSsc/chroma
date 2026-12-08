@@ -1,0 +1,369 @@
+@layer components {
+  .demo-region {
+    --demo-gap: clamp(0.75rem, 2.8cqi, 2rem);
+    --demo-edge: clamp(1rem, 5cqi, 4rem);
+    --demo-rule: 1px solid color-mix(in srgb, currentColor 23%, transparent);
+    --demo-card: clamp(1rem, 2.75cqi, 2rem);
+    --demo-display: clamp(2.35rem, 7cqi, 6rem);
+    --demo-section-title: clamp(1.35rem, 3.4cqi, 2.25rem);
+  }
+
+  .demo-page,
+  .demo-region {
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .demo-region h1,
+  .demo-region h2,
+  .demo-region h3,
+  .demo-region dt {
+    font-weight: 700;
+  }
+  .demo-region h1 {
+    max-inline-size: 20ch;
+    font-size: var(--demo-display);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+  }
+  .demo-region h2 {
+    font-size: var(--demo-section-title);
+    line-height: 1.14;
+  }
+  .demo-region p {
+    max-inline-size: 64ch;
+  }
+  .demo-region :is(h1, h2, h3, dt, pre) + :is(p, dd, nav, div, ol, ul, dl, table, pre),
+  .demo-region :is(p, nav, div) + :is(h2, .demo-action),
+  .demo-region :where(.demo-meta) + h1 {
+    margin-block-start: 0.85rem;
+  }
+  .demo-region button {
+    cursor: pointer;
+    min-block-size: 2.5rem;
+  }
+  .demo-region button:where(:disabled) {
+    cursor: default;
+    opacity: 0.65;
+  }
+  .demo-region :is(button, summary):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .demo-region :is(button, summary, select):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .demo-region select {
+    border: var(--demo-rule);
+    border-radius: 0.25rem;
+    padding: 0.4rem;
+    margin-inline-start: 0.5rem;
+    background-color: Canvas;
+    color: CanvasText;
+    max-inline-size: 100%;
+  }
+  .demo-region summary {
+    cursor: pointer;
+    padding-block: 0.6rem;
+  }
+  .demo-region details {
+    border-block-end: var(--demo-rule);
+  }
+
+  .demo-pad {
+    padding: var(--demo-edge);
+  }
+  .demo-inset {
+    padding: var(--demo-card);
+  }
+  .demo-bar,
+  .demo-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+  .demo-bar {
+    padding: 0.75rem var(--demo-edge);
+    border-block-end: var(--demo-rule);
+  }
+  .demo-bar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+  .demo-bar strong {
+    font-size: 1.2rem;
+  }
+  .demo-meta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.065em;
+  }
+  .demo-list-row {
+    padding: var(--demo-card);
+    border-block-end: var(--demo-rule);
+  }
+  .demo-action {
+    display: inline-block;
+    border: var(--demo-rule);
+    padding: 0.65rem 1rem;
+    font-weight: 700;
+    border-radius: 0.25rem;
+  }
+  .demo-split,
+  .demo-steps {
+    display: grid;
+    gap: var(--demo-gap);
+  }
+  .demo-split {
+    align-items: center;
+  }
+  ol.demo-steps {
+    list-style: decimal inside;
+  }
+  .demo-steps > * {
+    padding-block-start: 0.75rem;
+    border-block-start: var(--demo-rule);
+  }
+  .demo-steps li h3 {
+    display: inline;
+  }
+
+  .ritual-planner {
+    border-radius: 1rem;
+    padding: var(--demo-edge);
+  }
+  .ritual-time {
+    font-size: clamp(3rem, 10cqi, 8rem);
+    line-height: 1.18;
+    font-variant-numeric: tabular-nums;
+    display: block;
+    letter-spacing: -0.055em;
+  }
+  .landing-demo #ritual-how {
+    margin-block-end: var(--demo-gap);
+  }
+
+  .journal-hero h1 {
+    font-weight: 500;
+  }
+  .journal-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: clamp(10rem, 30cqi, 22rem);
+    overflow: hidden;
+  }
+  .journal-art span {
+    inline-size: 32%;
+    aspect-ratio: 0.68;
+    border: var(--demo-rule);
+    border-radius: 100% 100% 0 0;
+    background: linear-gradient(155deg, transparent 22%, currentColor 180%);
+    transform: rotate(-23deg);
+    margin-inline: -5%;
+  }
+  .journal-body {
+    display: grid;
+    gap: var(--demo-gap);
+  }
+  .journal-body nav,
+  .ledger-demo nav,
+  .beacon-layout nav {
+    display: grid;
+    justify-items: start;
+    text-align: start;
+  }
+  .journal-body :where(nav) button,
+  .beacon-layout :where(nav) button {
+    text-align: start;
+  }
+  .journal-body blockquote {
+    border-inline-start: 0.25rem solid currentColor;
+    font-size: 1.25rem;
+    padding-inline-start: 1rem;
+  }
+  .journal-body section {
+    margin-block-start: var(--demo-gap);
+  }
+  .journal-list :where(h3) button,
+  .clay-grid :where(h3) button,
+  .form-gallery :where(h3) button,
+  .ledger-table button {
+    text-align: start;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .journal-list {
+    border-block-start: var(--demo-rule);
+  }
+
+  .ledger-demo h1,
+  .beacon-demo h1 {
+    font-size: clamp(2rem, 5cqi, 4rem);
+  }
+  .ledger-demo aside strong {
+    font-size: 1.25rem;
+  }
+  .ledger-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-block: var(--demo-gap);
+    border-block: var(--demo-rule);
+    padding-block: 1rem;
+  }
+  .ledger-metrics dd {
+    font-size: clamp(1.15rem, 3cqi, 2.25rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger-revenue {
+    border-block-start: var(--demo-rule);
+  }
+  .ledger-chart li {
+    padding-block: 0.3rem;
+  }
+  .ledger-chart :where(li) div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .ledger-chart meter {
+    width: 100%;
+    height: 0.75rem;
+    appearance: none;
+  }
+  .ledger-chart meter::-webkit-meter-bar {
+    border: var(--demo-rule);
+    background: transparent;
+  }
+  .ledger-chart meter::-webkit-meter-optimum-value {
+    background: currentColor;
+  }
+  .ledger-chart meter::-moz-meter-bar {
+    background: currentColor;
+  }
+  .ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+  }
+  .ledger-table :is(td, th) {
+    padding: 0.35rem 0.4rem;
+    text-align: start;
+    border-block-end: var(--demo-rule);
+  }
+  .ledger-table :is(td, th):last-child {
+    text-align: end;
+  }
+
+  .clay-grid,
+  .form-gallery {
+    display: grid;
+    gap: var(--demo-gap);
+    margin-block: var(--demo-gap);
+  }
+  .clay-art {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.2;
+  }
+  .clay-art span {
+    display: block;
+    background: radial-gradient(ellipse at 30% 20%, transparent, currentColor 170%);
+    border: var(--demo-rule);
+  }
+  .clay-art .vessel {
+    width: 35%;
+    aspect-ratio: 0.85;
+    border-radius: 18% 15% 36% 35%;
+  }
+  .clay-art .bowl {
+    width: 70%;
+    aspect-ratio: 2.1;
+    border-radius: 10% 10% 48% 48%;
+  }
+  .clay-art .vase {
+    width: 33%;
+    aspect-ratio: 0.64;
+    border-radius: 55% 55% 30% 30%;
+  }
+  .clay-cart li {
+    border-block-end: var(--demo-rule);
+    padding-block: 0.5rem;
+  }
+
+  .form-demo h1 {
+    max-inline-size: 13ch;
+  }
+  .form-art {
+    min-block-size: clamp(8rem, 23cqi, 16rem);
+    display: grid;
+    place-items: center;
+    padding: var(--demo-card);
+  }
+  .form-art span {
+    display: block;
+    line-height: 0.9;
+    font-size: clamp(1.8rem, 5cqi, 4rem);
+    font-weight: 700;
+  }
+  .form-art-0 span {
+    border: 0.11em solid currentColor;
+    padding: 0.35em;
+  }
+  .form-art-1 span {
+    font-style: italic;
+    text-decoration: underline overline;
+  }
+  .form-art-2 span {
+    font-family: Georgia, serif;
+    letter-spacing: -0.06em;
+  }
+  .beacon-layout > div {
+    min-width: 0;
+  }
+  .beacon-layout nav [aria-current] {
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .beacon-code pre {
+    overflow: auto;
+  }
+  .beacon-code code {
+    font-family: ui-monospace, monospace;
+  }
+  .beacon-code button {
+    margin-inline-end: 0.5rem;
+  }
+
+  @container (min-width: 38rem) {
+    .demo-split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .demo-steps,
+    .clay-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .journal-body {
+      grid-template-columns: minmax(10rem, 0.5fr) minmax(0, 1.5fr);
+    }
+    .ledger-demo,
+    .beacon-layout {
+      display: grid;
+      grid-template-columns: minmax(9rem, 1fr) minmax(0, 4fr);
+    }
+    .form-gallery {
+      grid-template-columns: 1.3fr 1fr;
+    }
+    .form-gallery article:first-child {
+      grid-row: span 2;
+    }
+    .form-gallery article:first-child .form-art {
+      min-block-size: clamp(20rem, 50cqi, 38rem);
+    }
+  }
+}

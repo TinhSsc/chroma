@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tinhssc.github.io/chroma/sitemap.xml
