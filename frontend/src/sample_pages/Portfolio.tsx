@@ -36,7 +36,10 @@ export function ProjectGallery({ theme }: SampleProps) {
   const [project, setProject] = useState<(typeof projects)[number]>();
   return (
     <Region theme={theme} region="Form:projects" className="demo-pad" id="form-work" tabIndex={-1}>
-      <h2>Selected work</h2>
+      <div className="demo-row form-section-head">
+        <h2>Selected work</h2>
+        <span className="demo-meta">01–03 / Recent projects</span>
+      </div>
       {project ? (
         <Region as="article" theme={theme} tone="wash" region="Form:case" className="demo-inset">
           <button type="button" onClick={() => setProject(undefined)}>
@@ -73,12 +76,18 @@ export function ProjectGallery({ theme }: SampleProps) {
               >
                 <span>{item.name}</span>
               </Region>
-              <h3>
-                <button type="button" onClick={() => setProject(item)}>
-                  {item.name}
-                </button>
-              </h3>
-              <p>{item.field}</p>
+              <div className="form-project-caption">
+                <span className="demo-meta">0{index + 1}</span>
+                <div>
+                  <h3>
+                    <button type="button" onClick={() => setProject(item)}>
+                      {item.name}
+                    </button>
+                  </h3>
+                  <p>{item.field}</p>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </div>
             </article>
           ))}
         </div>
@@ -137,7 +146,8 @@ export function Portfolio({ theme }: SampleProps) {
           </button>
         </nav>
       </Region>
-      <Region theme={theme} region="Form:hero" className="demo-pad">
+      <Region theme={theme} region="Form:hero" className="demo-pad form-hero">
+        <p className="demo-meta">Independent graphic design / Selected work</p>
         <h1>
           <PaintText theme={theme} region="Form:hero:title">
             Design for places people share.
@@ -147,9 +157,19 @@ export function Portfolio({ theme }: SampleProps) {
           Form Office is an independent graphic design studio working with libraries, venues and
           public spaces.
         </p>
+        <div className="form-hero-mark" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
       </Region>
       <ProjectGallery theme={theme} />
-      <Region theme={theme} region="Form:engagements" tone="accent" className="demo-pad">
+      <Region
+        theme={theme}
+        region="Form:engagements"
+        tone="accent"
+        className="demo-pad form-engagements"
+      >
         <h2>Ways to work together</h2>
         <div className="demo-steps">
           <article>

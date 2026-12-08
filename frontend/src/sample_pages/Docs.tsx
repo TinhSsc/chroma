@@ -33,14 +33,18 @@ export function GuideArticle({
   const [status, setStatus] = useState('');
   return (
     <Region as="article" theme={theme} region="Beacon:article" className="demo-pad">
-      <p className="demo-meta">Getting started</p>
+      <p className="demo-meta beacon-crumb">
+        Docs <span aria-hidden="true">/</span> Getting started <span aria-hidden="true">/</span>{' '}
+        {lesson.title}
+      </p>
       <h1>
         <PaintText theme={theme} region="Beacon:article:title">
           {lesson.title}
         </PaintText>
       </h1>
       <p>{lesson.intro}</p>
-      <nav aria-label="On this page">
+      <nav aria-label="On this page" className="beacon-toc">
+        <strong className="demo-meta">On this page</strong>
         <button type="button" onClick={(event) => jumpTo(event, 'beacon-command')}>
           {lesson.heading}
         </button>
@@ -58,6 +62,10 @@ export function GuideArticle({
         region="Beacon:code"
         className="demo-inset beacon-code"
       >
+        <div className="demo-row beacon-code-head">
+          <span className="demo-meta">Terminal</span>
+          <span className="demo-meta">Shell</span>
+        </div>
         <pre>
           <code>{lesson.command}</code>
         </pre>
@@ -79,7 +87,10 @@ export function GuideArticle({
       <h2 id="beacon-check" tabIndex={-1}>
         Check the result
       </h2>
-      <p>{lesson.check}</p>
+      <Region as="div" theme={theme} region="Beacon:callout" tone="wash" className="beacon-callout">
+        <p className="demo-meta">Verification / Tip</p>
+        <p>{lesson.check}</p>
+      </Region>
       <h2>Troubleshooting</h2>
       <details>
         <summary>The command isn’t available</summary>
@@ -114,6 +125,7 @@ export function Docs({ theme }: SampleProps) {
           region="Beacon:navigation"
           className="demo-inset"
         >
+          <p className="demo-meta">Handbook / 01</p>
           <strong>Getting started</strong>
           <label className="demo-form">
             Find a chapter{' '}
@@ -132,7 +144,7 @@ export function Docs({ theme }: SampleProps) {
                       setCompleted(false);
                     }}
                   >
-                    {title}
+                    <span className="demo-meta">0{position + 1}</span> {title}
                   </button>
                 ),
             )}

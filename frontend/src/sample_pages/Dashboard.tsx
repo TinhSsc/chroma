@@ -37,14 +37,34 @@ export function RevenueChart({ theme, report = reports.week }: SampleProps & { r
           Revenue by invoice
         </PaintText>
       </h2>
-      <ul className="ledger-chart">
+      <p className="demo-meta ledger-chart-caption">{report.label} · Invoice totals in USD</p>
+      <ul className="ledger-chart ledger-revenue-bars">
         {report.orders.map(({ id, name, amount }) => (
           <li key={id}>
             <div>
               <span>{name}</span>
               <strong>{money(amount)}</strong>
             </div>
-            <meter min={0} max={max} value={amount} aria-label={`${name}: ${money(amount)}`} />
+            <div className="ledger-bar-track">
+              <meter
+                className="ledger-bar-color"
+                min={0}
+                max={max}
+                value={amount}
+                aria-label={`${name}: ${money(amount)}`}
+              >
+                {amount}
+              </meter>
+              <div className="ledger-bar-fill" style={{ width: `${(amount / max) * 100}%` }}>
+                <Region
+                  as="div"
+                  theme={theme}
+                  region={`Ledger:revenue:bar:${id}`}
+                  tone="accent"
+                  className="ledger-bar-paint"
+                />
+              </div>
+            </div>
           </li>
         ))}
       </ul>
@@ -70,28 +90,36 @@ export function InvoiceTable({ theme, report = reports.week }: SampleProps & { r
           Invoices
         </PaintText>
       </h2>
-      <table className="ledger-table">
-        <thead>
-          <tr>
-            <th scope="col">Invoice</th>
-            <th scope="col">Client</th>
-            <th scope="col">Amount</th>
-          </tr>
-        </thead>
-        <tbody>
-          {report.orders.slice(page * 3, page * 3 + 3).map(({ id, name, amount }) => (
-            <tr key={id}>
-              <td>
-                <button type="button" onClick={() => setInvoice(id)}>
-                  #{id}
-                </button>
-              </td>
-              <td>{name}</td>
-              <td>{money(amount)}</td>
+      <div className="ledger-table-wrap">
+        <table className="ledger-table">
+          <thead>
+            <tr>
+              <th scope="col">Invoice</th>
+              <th scope="col">Client</th>
+              <th scope="col">Status</th>
+              <th scope="col">Amount</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {report.orders.slice(page * 3, page * 3 + 3).map(({ id, name, amount, status }) => (
+              <tr key={id}>
+                <td>
+                  <button type="button" onClick={() => setInvoice(id)}>
+                    #{id}
+                  </button>
+                </td>
+                <td>{name}</td>
+                <td>
+                  <span className="demo-pill ledger-status" data-status={status}>
+                    {status}
+                  </span>
+                </td>
+                <td>{money(amount)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <nav className="demo-row" aria-label="Invoice pagination">
         <button
           type="button"
@@ -141,6 +169,7 @@ export function InvoiceTable({ theme, report = reports.week }: SampleProps & { r
 
 export function Dashboard({ theme }: SampleProps) {
   const [period, setPeriod] = useState<Period>('week');
+  const [activeNav, setActiveNav] = useState('overview');
   const report = reports[period];
   const revenue = report.orders.reduce((sum, order) => sum + order.amount, 0);
 
@@ -152,11 +181,26 @@ export function Dashboard({ theme }: SampleProps) {
             Ledger
           </PaintText>
         </strong>
+        <p className="demo-meta ledger-nav-label">Workspace</p>
         <nav aria-label="Ledger">
-          <button type="button" onClick={(event) => jumpTo(event, 'ledger-overview')}>
+          <button
+            type="button"
+            aria-current={activeNav === 'overview' ? 'page' : undefined}
+            onClick={(event) => {
+              setActiveNav('overview');
+              jumpTo(event, 'ledger-overview');
+            }}
+          >
             Overview
           </button>
-          <button type="button" onClick={(event) => jumpTo(event, 'ledger-invoices')}>
+          <button
+            type="button"
+            aria-current={activeNav === 'invoices' ? 'page' : undefined}
+            onClick={(event) => {
+              setActiveNav('invoices');
+              jumpTo(event, 'ledger-invoices');
+            }}
+          >
             Invoices
           </button>
         </nav>
@@ -187,7 +231,7 @@ export function Dashboard({ theme }: SampleProps) {
           </label>
         </div>
         <dl className="ledger-metrics">
-          <div>
+          <Region as="div" theme={theme} region="Ledger:metric:invoiced" className="ledger-metric">
             <dt>
               <PaintText theme={theme} region="Ledger:invoiced:label">
                 Invoiced
@@ -198,8 +242,8 @@ export function Dashboard({ theme }: SampleProps) {
                 {money(revenue)}
               </PaintText>
             </dd>
-          </div>
-          <div>
+          </Region>
+          <Region as="div" theme={theme} region="Ledger:metric:prior" className="ledger-metric">
             <dt>
               <PaintText theme={theme} region="Ledger:prior:label">
                 Prior period
@@ -210,8 +254,8 @@ export function Dashboard({ theme }: SampleProps) {
                 {report.prior}
               </PaintText>
             </dd>
-          </div>
-          <div>
+          </Region>
+          <Region as="div" theme={theme} region="Ledger:metric:count" className="ledger-metric">
             <dt>
               <PaintText theme={theme} region="Ledger:count:label">
                 Invoices
@@ -222,9 +266,10 @@ export function Dashboard({ theme }: SampleProps) {
                 {report.orders.length}
               </PaintText>
             </dd>
-          </div>
+          </Region>
         </dl>
-        <Region theme={theme} region="Ledger:payment-status" className="demo-inset">
+        <RevenueChart theme={theme} report={report} />
+        <Region theme={theme} region="Ledger:payment-status" className="demo-inset ledger-payment">
           <h2>
             <PaintText theme={theme} region="Ledger:payment-status:title">
               Payment status
@@ -245,7 +290,6 @@ export function Dashboard({ theme }: SampleProps) {
             ))}
           </dl>
         </Region>
-        <RevenueChart theme={theme} report={report} />
         <InvoiceTable key={period} theme={theme} report={report} />
       </Region>
     </div>

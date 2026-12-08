@@ -2,8 +2,9 @@ import { jumpTo, Region, type SampleProps } from '../../SampleLayout';
 
 export function ContentSection({ theme }: SampleProps) {
   return (
-    <Region theme={theme} region="ContentSection" tone="wash" className="demo-pad">
+    <Region theme={theme} region="ContentSection" tone="wash" className="demo-pad ritual-content">
       <div id="ritual-how" tabIndex={-1}>
+        <p className="demo-meta">01 / The method</p>
         <h2>From crowded day to clear plan</h2>
         <ol className="demo-steps">
           <li>
@@ -20,7 +21,8 @@ export function ContentSection({ theme }: SampleProps) {
           </li>
         </ol>
       </div>
-      <Region theme={theme} region="Ritual:uses" className="demo-inset">
+      <Region theme={theme} region="Ritual:uses" className="demo-inset ritual-uses">
+        <p className="demo-meta">02 / Everyday rituals</p>
         <h2>Make it fit your day</h2>
         <div className="demo-steps">
           <article>
@@ -47,17 +49,50 @@ export function ContentSection({ theme }: SampleProps) {
       </Region>
       <Region as="div" theme={theme} region="Ritual:pricing" className="demo-inset">
         <div id="ritual-price" tabIndex={-1}>
+          <p className="demo-meta">03 / Membership</p>
           <h2>Compare plans</h2>
-          <dl className="demo-steps">
-            <div>
-              <dt>Personal</dt>
-              <dd>Free · focus planner and daily review</dd>
-            </div>
-            <div>
-              <dt>Studio</dt>
-              <dd>$8 per month · shared plans and weekly summaries</dd>
-            </div>
-          </dl>
+          <div className="ritual-prices">
+            <Region
+              theme={theme}
+              region="Ritual:pricing:personal"
+              as="div"
+              className="ritual-price-card"
+            >
+              <p className="demo-meta">Personal</p>
+              <h3>Free</h3>
+              <p>Focus planner and daily review</p>
+              <button
+                type="button"
+                className="demo-action"
+                onClick={(event) => jumpTo(event, 'ritual-planner')}
+              >
+                Try the planner
+              </button>
+            </Region>
+            <Region
+              theme={theme}
+              region="Ritual:pricing:studio"
+              tone="ink"
+              as="div"
+              className="ritual-price-card"
+            >
+              <div className="demo-row">
+                <p className="demo-meta">Studio</p>
+                <span className="demo-pill">For teams</span>
+              </div>
+              <h3>
+                $8 <small>/ month</small>
+              </h3>
+              <p>Shared plans and weekly summaries</p>
+              <button
+                type="button"
+                className="demo-action"
+                onClick={(event) => jumpTo(event, 'ritual-planner')}
+              >
+                Explore the planner
+              </button>
+            </Region>
+          </div>
         </div>
         <div id="ritual-faq" tabIndex={-1}>
           <h2>Frequently asked questions</h2>

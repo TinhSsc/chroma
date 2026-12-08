@@ -88,7 +88,7 @@ test('nine previews fit the canvas and expose their real flows', async ({ page }
   }
   const frame = preview(page);
   await openSample(page, 'sample_1');
-  await frame.getByRole('button', { name: 'Try the planner' }).click();
+  await frame.getByRole('button', { name: 'Try the planner' }).first().click();
   await frame.getByLabel('Session length').selectOption('45');
   await checkText(frame, '45:00');
   await openSample(page, 'sample_2');
@@ -105,7 +105,7 @@ test('nine previews fit the canvas and expose their real flows', async ({ page }
   await openSample(page, 'store');
   await frame.getByRole('button', { name: 'Silt vase' }).click();
   await frame.getByLabel('Finish').selectOption('Ash');
-  await frame.getByRole('button', { name: 'Add to cart' }).click();
+  await frame.getByRole('button', { name: 'Add to cart', exact: true }).click();
   await frame.getByRole('button', { name: 'Complete demo order' }).click();
   await checkText(frame, 'Demo order complete. Your order summary has been cleared.');
   await openSample(page, 'portfolio');

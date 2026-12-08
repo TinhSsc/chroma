@@ -37,10 +37,24 @@ export function RelatedStoriesSection({
               theme={theme}
               key={story.title}
               region={`RelatedStoriesSection:${story.title}`}
-              className="demo-list-row"
+              className="demo-list-row journal-card"
             >
+              <Region
+                as="div"
+                theme={theme}
+                region={`RelatedStoriesSection:${story.title}:art`}
+                tone={
+                  story.topic === 'Color' ? 'accent' : story.topic === 'Typography' ? 'ink' : 'wash'
+                }
+                className={`journal-thumb journal-thumb-${story.topic.toLowerCase()}`}
+                aria-hidden="true"
+              >
+                <span />
+                <span />
+                <span />
+              </Region>
               <p className="demo-meta">
-                {story.topic} / {story.read}
+                {story.topic} / {story.date} / {story.read}
               </p>
               <h3>
                 <button

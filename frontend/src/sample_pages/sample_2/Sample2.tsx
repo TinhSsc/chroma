@@ -15,7 +15,11 @@ export function Sample2({ theme }: SampleProps) {
   return (
     <div className="demo-page journal-demo">
       <Region as="header" theme={theme} region="Journal:masthead" className="demo-bar">
-        <strong>Fieldnotes</strong>
+        <div>
+          <p className="demo-meta">Independent design journal</p>
+          <strong>Fieldnotes</strong>
+        </div>
+        <span className="journal-edition">Issue 06 / Design &amp; culture</span>
         {story && (
           <button type="button" onClick={() => navigate()}>
             All stories

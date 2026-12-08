@@ -35,7 +35,7 @@
     aspect-ratio: 1.35;
     border: var(--demo-rule);
     border-radius: 50%;
-    background: radial-gradient(ellipse, transparent 35%, currentColor 180%);
+    background: transparent;
   }
   .booking-wheel span {
     display: block;
@@ -216,7 +216,7 @@
     display: block;
   }
   .showcase-dialog::backdrop {
-    background: color-mix(in srgb, black 55%, transparent);
+    background: color-mix(in srgb, currentColor 55%, transparent);
   }
   .showcase-drawer {
     inset: 0 0 0 auto;
@@ -275,6 +275,165 @@
     .inbox-layout {
       display: grid;
       grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr);
+    }
+  }
+}
+
+@layer components {
+  .showcase-demo > header h1 {
+    max-inline-size: 15ch;
+    font-size: clamp(2.8rem, 6.5cqi, 6rem);
+  }
+  .showcase-overview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin-block: 1.6rem;
+  }
+  .showcase-overview span {
+    display: grid;
+    gap: 0.1rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+  .showcase-overview strong {
+    font-size: clamp(1.7rem, 3.5cqi, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+  }
+  .showcase-nav {
+    padding-block-start: 1rem;
+    align-items: start;
+  }
+  .showcase-nav nav {
+    gap: 0.4rem;
+  }
+  .showcase-nav nav button {
+    border: var(--demo-rule);
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  .showcase-group {
+    border-block-end: var(--demo-rule);
+  }
+  .showcase-group-head {
+    align-items: end;
+    border-block-end: var(--demo-rule);
+    padding-block-end: 1rem;
+    margin-block-end: 1.3rem;
+  }
+  .showcase-group-head h2 {
+    font-size: clamp(2rem, 4.4cqi, 3.8rem);
+    margin-block-start: 0.35rem;
+  }
+  .showcase-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+  .showcase-example {
+    border: var(--demo-rule);
+    border-radius: 0.7rem;
+    padding: clamp(0.85rem, 1.6cqi, 1.3rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .showcase-example-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 0.4rem;
+  }
+  .showcase-example-head h3 {
+    font-size: 1.05rem;
+  }
+  .showcase-state-chip {
+    border: var(--demo-rule);
+    border-radius: 999px;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 650;
+    flex: none;
+  }
+  .showcase-stage {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1;
+    min-block-size: 8.5rem;
+    border-radius: 0.5rem;
+    background-color: var(--demo-tint);
+    padding: clamp(0.7rem, 1.5cqi, 1.1rem);
+    display: grid;
+    align-content: center;
+  }
+  .showcase-stage > * {
+    min-width: 0;
+  }
+  .showcase-stage :where(input, select, textarea) {
+    max-inline-size: 100%;
+  }
+  .showcase-stage :where(input[type="range"], progress) {
+    width: 100%;
+  }
+  .showcase-stage .demo-form {
+    margin: 0;
+  }
+  .showcase-stage .demo-form label {
+    width: 100%;
+  }
+  .showcase-stage .demo-form button {
+    justify-self: start;
+  }
+  .showcase-stage :where([role="tablist"], nav) {
+    gap: 0.35rem;
+  }
+  .showcase-stage [role="tabpanel"] {
+    border-block-start: var(--demo-rule);
+    padding-block-start: 0.65rem;
+  }
+  .showcase-stage :where(output) {
+    display: block;
+    font-size: 0.8rem;
+  }
+  .showcase-stage .showcase-avatar {
+    width: 2.5rem;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--demo-tint-strong);
+  }
+  .showcase-stage .showcase-card,
+  .showcase-stage .showcase-notice {
+    border-radius: 0.45rem;
+  }
+  .showcase-stage .ledger-table {
+    font-size: 0.78rem;
+  }
+  .showcase-state-note {
+    margin: 0;
+    border-block-start: var(--demo-rule);
+    padding-block-start: 0.65rem;
+    font-size: 0.76rem;
+    font-weight: 550;
+  }
+  .showcase-popover,
+  .showcase-dialog {
+    border-radius: 0.7rem;
+    padding: 1.2rem;
+  }
+  .showcase-dialog::backdrop {
+    background: color-mix(in srgb, currentColor 55%, transparent);
+  }
+  .showcase-drawer {
+    border-radius: 0;
+  }
+  @container (min-width: 65rem) {
+    .showcase-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
     }
   }
 }

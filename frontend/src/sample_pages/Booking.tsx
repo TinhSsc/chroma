@@ -22,7 +22,22 @@ export function BookingForm({ theme }: SampleProps) {
       id="booking-form"
       tabIndex={-1}
     >
-      <h2>Reserve a seat</h2>
+      <div className="demo-row">
+        <h2>Reserve a seat</h2>
+        <span className="demo-pill">2-hour workshop</span>
+      </div>
+      <ol className="booking-progress" aria-label="Reservation progress">
+        {['Choose date', 'Choose time', 'Your details'].map((step, index) => (
+          <li
+            key={step}
+            aria-current={!booked && index === (time ? 2 : 1) ? 'step' : undefined}
+            data-complete={booked || index === 0 || (index === 1 && !!time)}
+          >
+            <span>0{index + 1}</span>
+            {step}
+          </li>
+        ))}
+      </ol>
       {booked ? (
         <Region theme={theme} region="Booking:confirmation" className="demo-inset">
           <h3>Reservation confirmed</h3>
@@ -73,7 +88,7 @@ export function BookingForm({ theme }: SampleProps) {
             <legend>Start time</legend>
             <div className="demo-choice-row">
               {sessions[day].options.map((option) => (
-                <label key={option}>
+                <label key={option} className="booking-time-chip">
                   <input
                     required
                     type="radio"
@@ -91,9 +106,17 @@ export function BookingForm({ theme }: SampleProps) {
             Your name{' '}
             <input required value={name} onChange={(event) => setName(event.target.value)} />
           </label>
-          <button type="submit" className="demo-action">
-            Confirm reservation
-          </button>
+          <Region
+            as="div"
+            theme={theme}
+            region="Booking:form:action"
+            tone="accent"
+            className="booking-submit"
+          >
+            <button type="submit" className="demo-action">
+              Confirm reservation
+            </button>
+          </Region>
         </form>
       )}
     </Region>
@@ -140,12 +163,18 @@ export function Booking({ theme }: SampleProps) {
       </Region>
       <Region theme={theme} tone="accent" region="Booking:hero" className="demo-pad demo-split">
         <div>
+          <p className="demo-meta">Workshop no. 01 / Wheel throwing</p>
           <h1>
             <PaintText theme={theme} region="Booking:hero:title">
               Make your first cup.
             </PaintText>
           </h1>
           <p>A small-group introduction to wheel throwing.</p>
+          <div className="booking-facts">
+            <span>2 hours</span>
+            <span>Beginner friendly</span>
+            <span>Tools included</span>
+          </div>
           <button
             type="button"
             className="demo-action"
@@ -156,6 +185,8 @@ export function Booking({ theme }: SampleProps) {
         </div>
         <div aria-hidden="true" className="booking-wheel">
           <span />
+          <i />
+          <b />
         </div>
       </Region>
       <BookingDetails theme={theme} />

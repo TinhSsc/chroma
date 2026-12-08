@@ -81,8 +81,11 @@ export function ProductCatalog({
         {products
           .filter((item) => category === 'All' || item.category === category)
           .map((item) => (
-            <article key={item.id}>
+            <article key={item.id} className="clay-product-card">
               <ProductArt theme={theme} product={item} />
+              <p className="demo-meta clay-product-label">
+                {item.category} <span className="demo-pill">Small batch</span>
+              </p>
               <div className="demo-row">
                 <h3>
                   <button
@@ -98,8 +101,30 @@ export function ProductCatalog({
                     {item.name}
                   </button>
                 </h3>
-                <span>${item.price}</span>
+                <strong>${item.price}</strong>
               </div>
+              <p>{item.description}</p>
+              {add && (
+                <Region
+                  as="div"
+                  theme={theme}
+                  region={`Clay:${item.id}:action`}
+                  tone="accent"
+                  className="clay-card-action"
+                >
+                  <button
+                    type="button"
+                    className="demo-action"
+                    onClick={() => {
+                      setProduct(item);
+                      setVariant(variants[0]);
+                      setMessage('');
+                    }}
+                  >
+                    Choose finish / Add to cart
+                  </button>
+                </Region>
+              )}
             </article>
           ))}
       </div>
@@ -108,7 +133,7 @@ export function ProductCatalog({
           theme={theme}
           tone="ink"
           region="Clay:product"
-          className="demo-inset"
+          className="demo-inset clay-product-detail"
           id="clay-product"
         >
           <h3>{product.name}</h3>
@@ -195,9 +220,10 @@ export function Cart({
           );
         })}
       </ul>
-      <p role="status">
-        <strong>Total ${total}</strong>
-      </p>
+      <div className="clay-cart-total demo-row" role="status">
+        <span>Subtotal · {lines.reduce((sum, line) => sum + line.quantity, 0)} items</span>
+        <strong>${total}</strong>
+      </div>
     </Region>
   );
 }
@@ -235,20 +261,33 @@ export function Store({ theme }: SampleProps) {
           Cart ({count})
         </button>
       </Region>
-      <Region theme={theme} tone="accent" region="Clay:hero" className="demo-pad">
-        <h1>
-          <PaintText theme={theme} region="Clay:hero:title">
-            Pieces for everyday rituals.
-          </PaintText>
-        </h1>
-        <p>Small-batch stoneware shaped for the table and the home.</p>
-        <button
-          type="button"
-          className="demo-action"
-          onClick={(event) => jumpTo(event, 'clay-catalog')}
-        >
-          Browse collection
-        </button>
+      <Region
+        theme={theme}
+        tone="accent"
+        region="Clay:hero"
+        className="demo-pad demo-split clay-hero"
+      >
+        <div>
+          <p className="demo-meta">Studio collection / 01</p>
+          <h1>
+            <PaintText theme={theme} region="Clay:hero:title">
+              Pieces for everyday rituals.
+            </PaintText>
+          </h1>
+          <p>Small-batch stoneware shaped for the table and the home.</p>
+          <button
+            type="button"
+            className="demo-action"
+            onClick={(event) => jumpTo(event, 'clay-catalog')}
+          >
+            Browse collection
+          </button>
+        </div>
+        <div className="clay-hero-art" aria-hidden="true">
+          <span className="clay-hero-vase" />
+          <span className="clay-hero-bowl" />
+          <span className="clay-hero-line" />
+        </div>
       </Region>
       <ProductCatalog theme={theme} add={add} />
       <Region theme={theme} region="Clay:delivery" tone="wash" className="demo-pad">
@@ -262,29 +301,31 @@ export function Store({ theme }: SampleProps) {
           <p>Wash with mild detergent and let the piece cool before changing temperature.</p>
         </details>
       </Region>
-      <Cart theme={theme} lines={lines} update={update} />
-      <Region theme={theme} region="Clay:checkout" className="demo-pad">
-        <h2>Order summary</h2>
-        {ordered ? (
-          <p role="status">Demo order complete. Your order summary has been cleared.</p>
-        ) : (
-          <p>
-            {count} {count === 1 ? 'item' : 'items'} ready for review. Total $
-            {lines.reduce((sum, line) => sum + line.quantity * line.product.price, 0)}.
-          </p>
-        )}
-        <button
-          type="button"
-          className="demo-action"
-          disabled={!count}
-          onClick={() => {
-            setOrdered(true);
-            setLines([]);
-          }}
-        >
-          Complete demo order
-        </button>
-      </Region>
+      <div className="clay-order-layout">
+        <Cart theme={theme} lines={lines} update={update} />
+        <Region theme={theme} region="Clay:checkout" className="demo-pad">
+          <h2>Order summary</h2>
+          {ordered ? (
+            <p role="status">Demo order complete. Your order summary has been cleared.</p>
+          ) : (
+            <p>
+              {count} {count === 1 ? 'item' : 'items'} ready for review. Total $
+              {lines.reduce((sum, line) => sum + line.quantity * line.product.price, 0)}.
+            </p>
+          )}
+          <button
+            type="button"
+            className="demo-action"
+            disabled={!count}
+            onClick={() => {
+              setOrdered(true);
+              setLines([]);
+            }}
+          >
+            Complete demo order
+          </button>
+        </Region>
+      </div>
     </div>
   );
 }

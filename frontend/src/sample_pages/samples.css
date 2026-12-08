@@ -161,7 +161,7 @@
     aspect-ratio: 0.68;
     border: var(--demo-rule);
     border-radius: 100% 100% 0 0;
-    background: linear-gradient(155deg, transparent 22%, currentColor 180%);
+    background: color-mix(in srgb, currentColor 19%, transparent);
     transform: rotate(-23deg);
     margin-inline: -5%;
   }
@@ -273,7 +273,7 @@
   }
   .clay-art span {
     display: block;
-    background: radial-gradient(ellipse at 30% 20%, transparent, currentColor 170%);
+    background: color-mix(in srgb, currentColor 22%, transparent);
     border: var(--demo-rule);
   }
   .clay-art .vessel {
@@ -320,7 +320,7 @@
     text-decoration: underline overline;
   }
   .form-art-2 span {
-    font-family: Georgia, serif;
+    font-family: inherit;
     letter-spacing: -0.06em;
   }
   .beacon-layout > div {
@@ -334,7 +334,7 @@
     overflow: auto;
   }
   .beacon-code code {
-    font-family: ui-monospace, monospace;
+    font-family: inherit;
   }
   .beacon-code button {
     margin-inline-end: 0.5rem;
@@ -366,4 +366,1352 @@
       min-block-size: clamp(20rem, 50cqi, 38rem);
     }
   }
+}
+
+/* Chroma sample redesign: layout and derived tones only. */
+@layer components {
+  .demo-region {
+    --demo-gap: clamp(1rem, 2.7cqi, 2.5rem);
+    --demo-edge: clamp(1.25rem, 5cqi, 4.5rem);
+    --demo-card: clamp(1rem, 2.5cqi, 2rem);
+    --demo-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    --demo-tint: color-mix(in srgb, currentColor 7%, transparent);
+    --demo-tint-strong: color-mix(in srgb, currentColor 13%, transparent);
+    --demo-radius: 0.75rem;
+  }
+  .demo-page {
+    min-inline-size: 0;
+  }
+  .demo-region :where(h1, h2, h3, p, dl, ul, ol, figure) {
+    margin-inline: 0;
+  }
+  .demo-region h1 {
+    text-wrap: balance;
+    line-height: 1.02;
+  }
+  .demo-region h2 {
+    letter-spacing: -0.035em;
+  }
+  .demo-region h3 {
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  .demo-region .demo-meta {
+    font-size: 0.73rem;
+    font-weight: 650;
+    letter-spacing: 0.095em;
+    text-transform: uppercase;
+  }
+  .demo-region :where(button, input, select, textarea, summary) {
+    font: inherit;
+  }
+  .demo-region :where(button, summary, input, select, textarea) {
+    transition:
+      background-color 160ms,
+      border-color 160ms,
+      box-shadow 160ms,
+      transform 160ms;
+  }
+  .demo-region :where(button:not(:disabled)):hover {
+    background-color: var(--demo-tint);
+  }
+  .demo-region :where(button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .demo-region .demo-action {
+    border: 1px solid currentColor;
+    border-radius: 0.45rem;
+    padding: 0.75rem 1.15rem;
+    font-weight: 700;
+    min-block-size: 2.75rem;
+  }
+  .demo-region .demo-action:not(:disabled):hover {
+    box-shadow: inset 0 0 0 1px currentColor;
+    text-decoration: none;
+  }
+  .demo-region .demo-action:not(:disabled):active {
+    transform: translateY(1px);
+  }
+  .demo-region select {
+    background-color: transparent;
+    color: inherit;
+    border: var(--demo-rule);
+    border-radius: 0.4rem;
+    min-block-size: 2.6rem;
+    padding: 0.45rem 0.7rem;
+    margin-inline-start: 0;
+  }
+  .demo-region select option {
+    color: CanvasText;
+    background-color: Canvas;
+  }
+  .demo-region .demo-form {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: stretch;
+    margin-block: 1rem;
+  }
+  .demo-region .demo-form label {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-width: 0;
+  }
+  .demo-region .demo-form :where(input:not([type="radio"], [type="checkbox"]), textarea) {
+    color: inherit;
+    background-color: var(--demo-tint);
+    border: var(--demo-rule);
+    border-radius: 0.45rem;
+    min-block-size: 2.75rem;
+    padding: 0.65rem 0.8rem;
+    width: 100%;
+    min-width: 0;
+    font-weight: 400;
+  }
+  .demo-region :where(input, progress) {
+    accent-color: currentColor;
+  }
+  .demo-region input::placeholder,
+  .demo-region textarea::placeholder {
+    color: inherit;
+    opacity: 0.7;
+  }
+  .demo-region .demo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.23rem 0.55rem;
+    border: var(--demo-rule);
+    border-radius: 999px;
+    background: var(--demo-tint);
+    font-size: 0.7rem;
+    line-height: 1.3;
+    font-weight: 650;
+    white-space: normal;
+  }
+  .demo-region .demo-bar strong,
+  .demo-bar strong {
+    letter-spacing: -0.045em;
+  }
+  .demo-bar {
+    min-block-size: 4.25rem;
+  }
+  .demo-bar nav button {
+    padding-inline: 0.45rem;
+  }
+  .demo-split > *,
+  .demo-steps > *,
+  .demo-row > * {
+    min-inline-size: 0;
+  }
+  .demo-region .demo-steps {
+    gap: 1rem;
+    margin-block-start: 1.4rem;
+  }
+  .demo-region ol.demo-steps {
+    list-style: none;
+    counter-reset: demo-step;
+  }
+  .demo-region ol.demo-steps > li {
+    counter-increment: demo-step;
+  }
+  .demo-region ol.demo-steps > li::before {
+    content: "0" counter(demo-step);
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    margin-block-end: 0.75rem;
+  }
+
+  /* 01 · Ritual — a product-led, spacious landing page. */
+  .ritual-hero {
+    min-block-size: clamp(26rem, 48cqi, 40rem);
+    gap: clamp(1.75rem, 5cqi, 5rem);
+  }
+  .ritual-hero h1 {
+    max-inline-size: 12ch;
+    font-size: clamp(2.9rem, 6.6cqi, 6.2rem);
+  }
+  .ritual-emphasis {
+    font-style: italic;
+    font-weight: 500;
+  }
+  .ritual-hero h1 + p {
+    font-size: clamp(1rem, 1.5cqi, 1.2rem);
+    line-height: 1.65;
+  }
+  .ritual-hero .ritual-footnote {
+    font-size: 0.78rem;
+    margin-block-start: 0.9rem;
+  }
+  .ritual-planner {
+    position: relative;
+    padding: clamp(1.25rem, 3.3cqi, 3.25rem);
+    border: var(--demo-rule);
+    border-radius: 1.2rem;
+    box-shadow: 0.5rem 0.5rem 0 color-mix(in srgb, currentColor 13%, transparent);
+    min-width: 0;
+  }
+  .ritual-planner-top {
+    border-block-end: var(--demo-rule);
+    padding-block-end: 1rem;
+  }
+  .ritual-planner .ritual-time {
+    font-size: clamp(3.8rem, 8.6cqi, 8rem);
+    margin-block: 1.1rem 0.5rem;
+    font-weight: 550;
+  }
+  .ritual-track {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.35rem;
+    margin-block: 0.5rem 1.5rem;
+  }
+  .ritual-track span {
+    block-size: 0.35rem;
+    border-radius: 1rem;
+    background: currentColor;
+    opacity: 0.2;
+  }
+  .ritual-track span:nth-child(-n + 2) {
+    opacity: 0.9;
+  }
+  .ritual-planner-bottom {
+    margin-block-start: 2rem;
+    border-block-start: var(--demo-rule);
+    padding-block-start: 0.9rem;
+    font-size: 0.75rem;
+  }
+  .ritual-content {
+    display: grid;
+    gap: var(--demo-gap);
+  }
+  .ritual-content #ritual-how {
+    margin: 0;
+  }
+  .ritual-content > .demo-region {
+    border-radius: var(--demo-radius);
+  }
+  .ritual-uses .demo-steps > article {
+    padding: 1.1rem;
+    border: var(--demo-rule);
+    border-radius: 0.5rem;
+    background: var(--demo-tint);
+  }
+  .ritual-prices {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1.4rem 2rem;
+  }
+  .ritual-price-card {
+    padding: var(--demo-card);
+    border: var(--demo-rule);
+    border-radius: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .ritual-price-card h3 {
+    font-size: clamp(2rem, 4cqi, 3.6rem);
+    letter-spacing: -0.055em;
+  }
+  .ritual-price-card h3 small {
+    font-size: 0.9rem;
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+  .ritual-price-card .demo-row {
+    width: 100%;
+  }
+  .ritual-price-card .demo-action {
+    margin-block-start: auto;
+  }
+  .ritual-content #ritual-faq {
+    border-block-start: var(--demo-rule);
+    padding-block-start: 1.5rem;
+  }
+
+  /* 02 · Fieldnotes — magazine rhythm and geometric covers. */
+  .journal-demo > header {
+    align-items: end;
+  }
+  .journal-demo > header strong {
+    display: block;
+    font-size: clamp(2.3rem, 5.8cqi, 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.075em;
+  }
+  .journal-edition {
+    font-size: 0.78rem;
+    border-block-start: var(--demo-rule);
+    padding-block-start: 0.4rem;
+  }
+  .journal-hero {
+    align-items: stretch;
+    gap: var(--demo-gap);
+  }
+  .journal-hero > div:first-child {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .journal-hero h1 {
+    font-size: clamp(2.75rem, 6cqi, 5.75rem);
+    font-weight: 550;
+    max-inline-size: 14ch;
+  }
+  .journal-art {
+    min-block-size: clamp(14rem, 31cqi, 30rem);
+    position: relative;
+    isolation: isolate;
+  }
+  .journal-art::before {
+    content: "";
+    position: absolute;
+    inset: 9%;
+    border: 1px solid currentColor;
+    opacity: 0.35;
+  }
+  .journal-art span {
+    width: 30%;
+    aspect-ratio: 0.62;
+    background: color-mix(in srgb, currentColor 19%, transparent);
+    border: 1px solid currentColor;
+    border-radius: 50% 50% 0 0;
+    transform: rotate(-29deg);
+  }
+  .journal-art span:nth-child(2) {
+    transform: rotate(14deg) translateY(-12%);
+    background: color-mix(in srgb, currentColor 44%, transparent);
+  }
+  .journal-art span:nth-child(3) {
+    transform: rotate(40deg) translateY(13%);
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  .journal-body {
+    align-items: start;
+  }
+  .journal-body nav {
+    border-block-start: 2px solid currentColor;
+    padding-block-start: 1rem;
+  }
+  .journal-body nav button {
+    border-block-end: var(--demo-rule);
+    width: 100%;
+    padding-block: 0.55rem;
+    line-height: 1.4;
+  }
+  .journal-body > div {
+    max-inline-size: 68ch;
+  }
+  .journal-body blockquote {
+    border-block: var(--demo-rule);
+    border-inline-start: 0;
+    padding: 1.15rem 0;
+    font-size: clamp(1.5rem, 3cqi, 2.6rem);
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    font-weight: 550;
+    font-style: italic;
+    margin-block: 1.3rem;
+  }
+  .journal-body .journal-dropcap::first-letter {
+    float: inline-start;
+    font-size: 3.6em;
+    line-height: 0.82;
+    font-weight: 650;
+    margin: 0.08em 0.12em 0 0;
+  }
+  .journal-body section p {
+    line-height: 1.85;
+  }
+  .journal-list {
+    display: grid;
+    gap: 1px;
+    border: var(--demo-rule);
+    margin-block-start: 1.5rem;
+    background: color-mix(in srgb, currentColor 20%, transparent);
+  }
+  .journal-list .journal-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    border: 0;
+    padding: clamp(0.85rem, 2cqi, 1.5rem);
+  }
+  .journal-card h3 button {
+    text-decoration: none;
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  .journal-card:hover h3 button {
+    text-decoration: underline;
+  }
+  .journal-card p {
+    margin: 0;
+  }
+  .journal-thumb {
+    aspect-ratio: 1.65;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    gap: 4%;
+  }
+  .journal-thumb span {
+    display: block;
+    width: 24%;
+    aspect-ratio: 1;
+    border: 1px solid currentColor;
+    background: color-mix(in srgb, currentColor 16%, transparent);
+  }
+  .journal-thumb-color span {
+    border-radius: 50%;
+    margin-inline: -5%;
+  }
+  .journal-thumb-color span:nth-child(2) {
+    transform: translateY(-27%);
+    background: color-mix(in srgb, currentColor 40%, transparent);
+  }
+  .journal-thumb-typography span {
+    width: 17%;
+    aspect-ratio: 0.47;
+    transform: skew(-13deg);
+  }
+  .journal-thumb-typography span:nth-child(2) {
+    background: currentColor;
+  }
+  .journal-thumb-layout span {
+    aspect-ratio: 0.7;
+  }
+  .journal-thumb-layout span:nth-child(2) {
+    transform: translateY(-18%);
+  }
+
+  /* 03 · Ledger — a data-dense workspace without tiny text. */
+  .ledger-demo {
+    min-block-size: 36rem;
+  }
+  .ledger-demo > aside {
+    padding: clamp(1rem, 2.5cqi, 2rem);
+  }
+  .ledger-demo > aside > strong {
+    display: block;
+    font-size: 1.7rem;
+    letter-spacing: -0.055em;
+  }
+  .ledger-nav-label {
+    margin-block: 1.6rem 0.6rem;
+  }
+  .ledger-demo > aside nav {
+    gap: 0.3rem;
+  }
+  .ledger-demo > aside nav button {
+    text-align: start;
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid transparent;
+    border-radius: 0.4rem;
+  }
+  .ledger-demo > aside nav button[aria-current] {
+    background: var(--demo-tint-strong);
+    border-color: currentColor;
+    font-weight: 700;
+  }
+  .ledger-demo > section {
+    min-width: 0;
+    padding: clamp(1rem, 3cqi, 3rem);
+    display: grid;
+    gap: var(--demo-gap);
+    align-content: start;
+  }
+  .ledger-demo h1 {
+    font-size: clamp(2.1rem, 4.4cqi, 4rem);
+  }
+  .ledger-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    border: 0;
+    padding: 0;
+    margin: 0;
+    gap: 0.75rem;
+  }
+  .ledger-metrics .ledger-metric {
+    border: var(--demo-rule);
+    border-radius: var(--demo-radius);
+    padding: clamp(0.85rem, 2cqi, 1.65rem);
+  }
+  .ledger-metrics dt {
+    font-size: 0.75rem;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+  }
+  .ledger-metrics dd {
+    margin-block-start: 0.4rem;
+    font-size: clamp(1.6rem, 3.7cqi, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+  }
+  .ledger-payment,
+  .ledger-revenue,
+  [data-color-region="Ledger:invoices"] {
+    border: var(--demo-rule);
+    border-radius: var(--demo-radius);
+    min-width: 0;
+  }
+  .ledger-payment .demo-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ledger-payment dd {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .ledger-chart-caption {
+    margin-block: 0.6rem 1.1rem;
+  }
+  .ledger-revenue-bars {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .ledger-revenue-bars li > div:first-child {
+    font-size: 0.9rem;
+    margin-block-end: 0.4rem;
+  }
+  .ledger-bar-track {
+    background: var(--demo-tint-strong);
+    border-radius: 0.3rem;
+    overflow: hidden;
+  }
+  .ledger-revenue-bars .ledger-bar-color {
+    height: 1.05rem;
+    border-radius: 0.3rem;
+    display: block;
+  }
+  .ledger-revenue-bars meter {
+    display: block;
+    height: 0.9rem;
+  }
+  .ledger-revenue-bars meter::-webkit-meter-bar {
+    border: 0;
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, currentColor 17%, transparent);
+  }
+  .ledger-revenue-bars meter::-webkit-meter-optimum-value {
+    border-radius: 0.25rem;
+    background: currentColor;
+  }
+  .ledger-revenue-bars meter::-moz-meter-bar {
+    border-radius: 0.25rem;
+  }
+  .ledger-table-wrap {
+    overflow-x: auto;
+    margin-block: 1.1rem;
+    border: var(--demo-rule);
+    border-radius: 0.45rem;
+  }
+  .ledger-table {
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger-table :is(td, th) {
+    padding: 0.65rem 0.5rem;
+  }
+  .ledger-table thead {
+    background: var(--demo-tint-strong);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .ledger-table tbody tr:nth-child(even) {
+    background: var(--demo-tint);
+  }
+  .ledger-table tbody tr:hover {
+    background: var(--demo-tint-strong);
+  }
+  .ledger-status::before {
+    content: "";
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+  }
+  .ledger-status[data-status="Paid"]::before {
+    background: currentColor;
+  }
+  .ledger-demo nav.demo-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+  }
+  .ledger-demo nav.demo-row button {
+    border: var(--demo-rule);
+    border-radius: 0.4rem;
+    padding: 0.25rem 0.65rem;
+  }
+
+  /* 04 · Clay & Current — a catalogue of sculptural objects. */
+  .clay-hero {
+    align-items: center;
+    gap: var(--demo-gap);
+  }
+  .clay-hero h1 {
+    max-inline-size: 12ch;
+  }
+  .clay-hero-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-block-size: clamp(13rem, 29cqi, 28rem);
+    border: 1px solid currentColor;
+    overflow: hidden;
+  }
+  .clay-hero-art::before {
+    content: "";
+    position: absolute;
+    inset: 10%;
+    border-radius: 50% 50% 0 0;
+    border: 1px solid currentColor;
+    opacity: 0.4;
+  }
+  .clay-hero-vase {
+    position: absolute;
+    width: 28%;
+    height: 65%;
+    bottom: 16%;
+    left: 20%;
+    border: 2px solid currentColor;
+    border-radius: 43% 43% 25% 25%;
+    background: color-mix(in srgb, currentColor 25%, transparent);
+  }
+  .clay-hero-vase::before {
+    content: "";
+    position: absolute;
+    width: 35%;
+    height: 13%;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    left: 32%;
+    top: -5%;
+  }
+  .clay-hero-bowl {
+    position: absolute;
+    width: 38%;
+    height: 26%;
+    bottom: 16%;
+    right: 12%;
+    border: 2px solid currentColor;
+    border-radius: 10% 10% 50% 50%;
+    background: color-mix(in srgb, currentColor 44%, transparent);
+  }
+  .clay-hero-bowl::before {
+    content: "";
+    position: absolute;
+    inset: -12% -2px auto;
+    height: 28%;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+  }
+  .clay-hero-line {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 16%;
+    border-block-start: 1px solid currentColor;
+    opacity: 0.7;
+  }
+  .clay-grid {
+    gap: 1rem;
+  }
+  .clay-product-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0.85rem;
+    border: var(--demo-rule);
+    border-radius: 0.6rem;
+  }
+  .clay-product-card .demo-row {
+    gap: 0.3rem;
+    margin: 0;
+  }
+  .clay-product-card h3 button {
+    text-decoration: none;
+    font-size: 1.2rem;
+  }
+  .clay-product-card h3 button:hover {
+    text-decoration: underline;
+  }
+  .clay-product-card > p:not(.demo-meta) {
+    font-size: 0.88rem;
+  }
+  .clay-product-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+  .clay-product-label .demo-pill {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .clay-art {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.35rem;
+    aspect-ratio: 1.12;
+  }
+  .clay-art::after {
+    content: "";
+    position: absolute;
+    width: 62%;
+    height: 9%;
+    left: 19%;
+    bottom: 13%;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.12;
+  }
+  .clay-art span {
+    position: relative;
+    background: color-mix(in srgb, currentColor 22%, transparent);
+    border: 1px solid currentColor;
+    z-index: 1;
+  }
+  .clay-art span::before {
+    content: "";
+    position: absolute;
+    top: -5%;
+    left: -1px;
+    right: -1px;
+    height: 16%;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: color-mix(in srgb, currentColor 18%, transparent);
+  }
+  .clay-art .vessel::after {
+    content: "";
+    position: absolute;
+    width: 40%;
+    height: 45%;
+    left: 96%;
+    top: 15%;
+    border: 2px solid currentColor;
+    border-radius: 0 50% 50% 0;
+  }
+  .clay-art .vase::before {
+    left: 28%;
+    right: 28%;
+  }
+  .clay-card-action {
+    margin-block-start: auto;
+    border-radius: 0.4rem;
+  }
+  .clay-card-action button {
+    width: 100%;
+    font-size: 0.78rem;
+  }
+  .clay-product-detail {
+    border-radius: 0.75rem;
+    border: var(--demo-rule);
+  }
+  .clay-cart-total {
+    border-block-start: var(--demo-rule);
+    padding-block-start: 1rem;
+    margin-block-start: 1rem;
+  }
+  .clay-cart-total strong {
+    font-size: 2rem;
+    letter-spacing: -0.045em;
+  }
+  .clay-order-layout {
+    display: grid;
+  }
+  [data-color-region="Clay:checkout"] {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  /* 05 · Form Office — asymmetrical studio portfolio. */
+  .form-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-block-end: var(--demo-rule);
+    min-block-size: clamp(19rem, 38cqi, 36rem);
+    display: grid;
+    align-content: center;
+  }
+  .form-hero h1 {
+    font-size: clamp(3rem, 8cqi, 7.5rem);
+    max-inline-size: 11ch;
+    font-weight: 750;
+  }
+  .form-hero > p:not(.demo-meta) {
+    max-inline-size: 49ch;
+  }
+  .form-hero-mark {
+    display: none;
+  }
+  .form-section-head {
+    border-block-end: var(--demo-rule);
+    padding-block-end: 0.9rem;
+  }
+  .form-gallery {
+    gap: clamp(1rem, 3cqi, 2.5rem);
+    align-items: start;
+  }
+  .form-gallery article {
+    min-width: 0;
+  }
+  .form-art {
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+    min-block-size: clamp(11rem, 24cqi, 21rem);
+  }
+  .form-art::after {
+    content: "";
+    position: absolute;
+    inset: 10%;
+    border: 1px solid currentColor;
+    opacity: 0.35;
+    z-index: -1;
+  }
+  .form-art-0 span {
+    font-size: clamp(2rem, 5cqi, 5rem);
+    max-inline-size: 8ch;
+    text-align: center;
+    border-inline-width: 0.22em;
+  }
+  .form-art-1 span {
+    transform: rotate(-10deg);
+    font-size: clamp(1.7rem, 4.2cqi, 4rem);
+    text-align: center;
+  }
+  .form-art-2 span {
+    font-family: inherit;
+    font-weight: 500;
+    font-style: italic;
+  }
+  .form-project-caption {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    border-block-end: var(--demo-rule);
+    padding: 0.6rem 0.25rem;
+    transition: background-color 160ms;
+  }
+  .form-project-caption:hover {
+    background: var(--demo-tint);
+  }
+  .form-project-caption h3 button {
+    text-decoration: none;
+    font-size: 1.15rem;
+  }
+  .form-project-caption p {
+    font-size: 0.82rem;
+  }
+  .form-engagements .demo-steps {
+    counter-reset: form-service;
+  }
+  .form-engagements .demo-steps article {
+    counter-increment: form-service;
+    padding-block: 1.15rem;
+  }
+  .form-engagements .demo-steps article::before {
+    content: "0" counter(form-service);
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1;
+    margin-block-end: 1.25rem;
+  }
+
+  /* 06 · Beacon — structured technical writing. */
+  .beacon-layout {
+    align-items: stretch;
+  }
+  .beacon-layout > aside {
+    border-inline-end: var(--demo-rule);
+  }
+  .beacon-layout > aside strong {
+    display: block;
+    font-size: 1.15rem;
+    margin-block: 0.5rem 1rem;
+  }
+  .beacon-layout > aside nav {
+    gap: 0.25rem;
+  }
+  .beacon-layout > aside nav button {
+    display: flex;
+    gap: 0.6rem;
+    width: 100%;
+    align-items: center;
+    padding: 0.65rem 0.6rem;
+    border-radius: 0.35rem;
+  }
+  .beacon-layout > aside nav button[aria-current] {
+    background: var(--demo-tint-strong);
+    border-inline-start: 3px solid currentColor;
+    text-decoration: none;
+  }
+  .beacon-crumb {
+    border-block-end: var(--demo-rule);
+    padding-block-end: 0.9rem;
+  }
+  .beacon-crumb span {
+    margin-inline: 0.25rem;
+  }
+  [data-color-region="Beacon:article"] h1 {
+    font-size: clamp(2.2rem, 4.8cqi, 4.4rem);
+  }
+  [data-color-region="Beacon:article"] h2 {
+    margin-block-start: 1.7rem;
+  }
+  .beacon-toc {
+    border: var(--demo-rule);
+    border-radius: 0.5rem;
+    padding: 0.85rem 1rem;
+    margin-block: 1.25rem;
+    background: var(--demo-tint);
+  }
+  .beacon-toc button {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .beacon-code {
+    margin-block: 1rem;
+    border-radius: 0.6rem;
+    border: var(--demo-rule);
+    min-width: 0;
+  }
+  .beacon-code-head {
+    border-block-end: var(--demo-rule);
+    padding-block-end: 0.7rem;
+  }
+  .beacon-code pre {
+    margin-block: 1rem;
+    padding: 0.65rem;
+    background: var(--demo-tint);
+    border-radius: 0.3rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .beacon-code code {
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+  .beacon-code button {
+    border: var(--demo-rule);
+    padding-inline: 0.7rem;
+    border-radius: 0.35rem;
+  }
+  .beacon-callout {
+    border-inline-start: 3px solid currentColor;
+    padding: 1rem;
+    border-radius: 0.3rem;
+    margin-block: 1rem;
+  }
+  .beacon-callout p + p {
+    margin-block-start: 0.5rem;
+  }
+  [data-color-region="Beacon:pagination"] button {
+    border: var(--demo-rule);
+    border-radius: 0.4rem;
+    padding: 0.5rem 0.8rem;
+  }
+
+  /* 07 · Open Kiln — the workshop and its reservation flow. */
+  .booking-facts {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-block: 1.2rem;
+  }
+  .booking-facts span {
+    border: var(--demo-rule);
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+  }
+  .booking-wheel {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.22;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: none;
+  }
+  .booking-wheel::before,
+  .booking-wheel::after {
+    content: "";
+    position: absolute;
+    inset: 10%;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+  .booking-wheel::after {
+    inset: 20%;
+  }
+  .booking-wheel span {
+    width: 42%;
+    aspect-ratio: 1;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background: color-mix(in srgb, currentColor 18%, transparent);
+    z-index: 1;
+  }
+  .booking-wheel i,
+  .booking-wheel b {
+    position: absolute;
+    width: 29%;
+    aspect-ratio: 1;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    z-index: 2;
+  }
+  .booking-wheel b {
+    width: 17%;
+    background: color-mix(in srgb, currentColor 30%, transparent);
+  }
+  .booking-progress {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-block: 1.4rem;
+    list-style: none;
+  }
+  .booking-progress li {
+    border-block-start: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+    padding-block-start: 0.7rem;
+    font-size: 0.79rem;
+  }
+  .booking-progress li span {
+    display: block;
+    font-weight: 750;
+    font-size: 1.25rem;
+  }
+  .booking-progress li:is([data-complete="true"], [aria-current]) {
+    border-color: currentColor;
+  }
+  .booking-progress li[aria-current] {
+    font-weight: 750;
+  }
+  [data-color-region="Booking:form"] .demo-form {
+    max-inline-size: 48rem;
+    border: var(--demo-rule);
+    border-radius: 0.75rem;
+    padding: var(--demo-card);
+  }
+  [data-color-region="Booking:form"] fieldset {
+    min-width: 0;
+  }
+  [data-color-region="Booking:form"] legend {
+    font-weight: 650;
+    font-size: 0.9rem;
+    margin-block-end: 0.5rem;
+  }
+  [data-color-region="Booking:form"] .demo-choice-row {
+    gap: 0.6rem;
+  }
+  [data-color-region="Booking:form"] .booking-time-chip {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 0.85rem;
+    border: var(--demo-rule);
+    border-radius: 0.45rem;
+    cursor: pointer;
+  }
+  .booking-time-chip:has(input:checked) {
+    background: var(--demo-tint-strong);
+    outline: 1px solid currentColor;
+  }
+  .booking-time-chip:has(input:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .booking-submit {
+    border-radius: 0.45rem;
+    justify-self: start;
+  }
+  .booking-submit button {
+    width: 100%;
+  }
+
+  /* 08 · Studio Inbox — familiar, scannable communication UI. */
+  .inbox-demo > section:first-child {
+    padding-block: clamp(1.5rem, 3cqi, 3rem);
+  }
+  .inbox-demo > section:first-child h1 {
+    font-size: clamp(2.4rem, 5cqi, 4.5rem);
+  }
+  .inbox-layout {
+    min-block-size: 30rem;
+  }
+  .inbox-layout > * {
+    min-inline-size: 0;
+  }
+  .inbox-layout > aside {
+    border-inline-end: var(--demo-rule);
+  }
+  .inbox-layout > aside > button {
+    width: 100%;
+    text-align: start;
+    border: var(--demo-rule);
+    padding-inline: 0.7rem;
+    border-radius: 0.35rem;
+    margin-block-end: 1rem;
+  }
+  .inbox-layout > aside > button[aria-pressed="true"] {
+    background: var(--demo-tint-strong);
+    font-weight: 700;
+  }
+  .inbox-layout .inbox-thread {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.85rem 0.5rem;
+    text-align: start;
+    border-block-start: var(--demo-rule);
+    border-inline-start: 3px solid transparent;
+  }
+  .inbox-layout .inbox-thread[aria-current="true"] {
+    background: var(--demo-tint-strong);
+    border-inline-start-color: currentColor;
+  }
+  .inbox-avatar {
+    display: grid;
+    place-items: center;
+    inline-size: 2.4rem;
+    aspect-ratio: 1;
+    flex: none;
+    border-radius: 50%;
+    border: var(--demo-rule);
+    background: var(--demo-tint-strong);
+    font-size: 0.82rem;
+    font-weight: 750;
+  }
+  .inbox-thread-text {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+  .inbox-thread-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+  }
+  .inbox-preview {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.8rem;
+  }
+  .inbox-layout > section > .demo-row {
+    border-block-end: var(--demo-rule);
+    padding-block-end: 1rem;
+  }
+  .inbox-layout > section > .demo-row button {
+    border: var(--demo-rule);
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.35rem;
+    font-size: 0.78rem;
+  }
+  [data-color-region="Inbox:message"] {
+    margin-block: 1.2rem;
+    border-radius: 0.65rem;
+    border: var(--demo-rule);
+  }
+  .inbox-sender {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-block-end: 0.9rem;
+    margin-block-end: 0.9rem;
+    border-block-end: var(--demo-rule);
+  }
+  .inbox-layout [data-color-region="Inbox:message"] > p {
+    line-height: 1.75;
+  }
+  .inbox-send {
+    border-radius: 0.45rem;
+    justify-self: start;
+  }
+
+  @container (min-width: 38rem) {
+    .ritual-prices {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .journal-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .journal-list .journal-card:first-child {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-content: center;
+    }
+    .journal-list .journal-card:first-child .journal-thumb {
+      grid-row: span 3;
+    }
+    .ledger-demo {
+      grid-template-columns: minmax(9rem, 0.9fr) minmax(0, 4fr);
+    }
+    .clay-order-layout {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    }
+    .form-gallery {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+    .form-gallery article:first-child .form-art {
+      min-block-size: clamp(24rem, 48cqi, 42rem);
+    }
+    .form-hero-mark {
+      display: flex;
+      position: absolute;
+      width: 28%;
+      aspect-ratio: 1;
+      right: 5%;
+      bottom: 15%;
+      align-items: center;
+      justify-content: center;
+      gap: 4%;
+      z-index: -1;
+    }
+    .form-hero-mark span {
+      width: 22%;
+      height: 85%;
+      background: color-mix(in srgb, currentColor 16%, transparent);
+      border: 1px solid currentColor;
+      transform: skew(-12deg);
+    }
+    .form-hero-mark span:nth-child(2) {
+      height: 60%;
+    }
+    .form-hero-mark span:nth-child(3) {
+      height: 38%;
+    }
+    .beacon-layout {
+      grid-template-columns: minmax(10rem, 1fr) minmax(0, 3.5fr);
+    }
+    .inbox-layout {
+      display: grid;
+      grid-template-columns: minmax(15rem, 1fr) minmax(0, 1.7fr);
+    }
+  }
+  @container (min-width: 65rem) {
+    .journal-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .journal-list .journal-card:first-child {
+      grid-column: span 2;
+    }
+    .clay-grid {
+      gap: 1.5rem;
+    }
+    .ledger-table :is(td, th) {
+      padding: 0.85rem 1rem;
+    }
+  }
+  @container (max-width: 37.999rem) {
+    .ledger-demo > aside nav {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .ledger-demo > aside nav button {
+      width: auto;
+    }
+    .ledger-metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ledger-metrics .ledger-metric:first-child {
+      grid-column: 1 / -1;
+    }
+    .ledger-table {
+      font-size: 0.75rem;
+    }
+    .ledger-table :is(td, th) {
+      padding: 0.5rem 0.3rem;
+    }
+    .ledger-table .demo-pill {
+      font-size: 0.65rem;
+    }
+    .ritual-hero {
+      min-block-size: auto;
+    }
+    .journal-body nav {
+      padding-block-end: 0.5rem;
+    }
+    .booking-submit,
+    .inbox-send {
+      justify-self: stretch;
+    }
+    .inbox-send button {
+      width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .demo-region *,
+    .demo-region *::before,
+    .demo-region *::after {
+      transition-duration: 0s !important;
+    }
+  }
+}
+
+@layer components {
+  .ledger-revenue-bars .ledger-bar-track,
+  .ledger-revenue-bars .ledger-bar-track > div {
+    display: block;
+  }
+  .ledger-revenue-bars .ledger-bar-color {
+    inline-size: 100%;
+  }
+  @container (min-width: 38rem) and (max-width: 52rem) {
+    .clay-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ledger-metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ledger-metrics .ledger-metric:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+/* Native meter provides the accessible value; the themed div paints the bar. */
+.ledger-bar-track {
+  position: relative;
+}
+.ledger-bar-track meter {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.ledger-bar-fill {
+  position: relative;
+}
+.ledger-bar-paint {
+  height: 100%;
+  width: 100%;
 }

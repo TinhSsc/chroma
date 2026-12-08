@@ -44,10 +44,18 @@ export function InboxWorkspace({ theme }: SampleProps) {
   return (
     <div className="inbox-layout">
       <Region as="aside" theme={theme} region="Inbox:list" tone="wash" className="demo-inset">
-        <h2>Messages</h2>
+        <div className="demo-row">
+          <h2>Messages</h2>
+          <span className="demo-pill">{visible.length}</span>
+        </div>
         <label className="demo-form">
           Search messages{' '}
-          <input type="search" value={filter} onChange={(event) => setFilter(event.target.value)} />
+          <input
+            type="search"
+            placeholder="Search by name or subject"
+            value={filter}
+            onChange={(event) => setFilter(event.target.value)}
+          />
         </label>
         <button type="button" aria-pressed={unreadOnly} onClick={() => setUnreadOnly(!unreadOnly)}>
           Unread only ({unread.length})
@@ -66,10 +74,19 @@ export function InboxWorkspace({ theme }: SampleProps) {
                   setUnread(unread.filter((id) => id !== thread.id));
                 }}
               >
-                <strong>{thread.subject}</strong>
-                <span>
-                  {thread.sender}
-                  {unread.includes(thread.id) ? ' · Unread' : ''}
+                <span aria-hidden="true" className="inbox-avatar">
+                  {thread.sender
+                    .split(' ')
+                    .map((part) => part[0])
+                    .join('')}
+                </span>
+                <span className="inbox-thread-text">
+                  <span className="inbox-thread-top">
+                    <span>{thread.sender}</span>
+                    {unread.includes(thread.id) && <span className="demo-pill">Unread</span>}
+                  </span>
+                  <strong>{thread.subject}</strong>
+                  <span className="inbox-preview">{thread.body}</span>
                 </span>
               </button>
             </li>
@@ -99,7 +116,18 @@ export function InboxWorkspace({ theme }: SampleProps) {
           region="Inbox:message"
           className="demo-inset"
         >
-          <h3>{active.sender}</h3>
+          <div className="inbox-sender">
+            <span aria-hidden="true" className="inbox-avatar">
+              {active.sender
+                .split(' ')
+                .map((part) => part[0])
+                .join('')}
+            </span>
+            <div>
+              <h3>{active.sender}</h3>
+              <p className="demo-meta">To you · Project correspondence</p>
+            </div>
+          </div>
           <p>{active.body}</p>
         </Region>
         <ul aria-live="polite">
@@ -133,9 +161,17 @@ export function InboxWorkspace({ theme }: SampleProps) {
               onChange={(event) => setDraft(event.target.value)}
             />
           </label>
-          <button type="submit" className="demo-action">
-            Send reply
-          </button>
+          <Region
+            as="div"
+            theme={theme}
+            region="Inbox:reply:action"
+            tone="accent"
+            className="inbox-send"
+          >
+            <button type="submit" className="demo-action">
+              Send reply
+            </button>
+          </Region>
         </form>
       </Region>
     </div>
@@ -152,6 +188,7 @@ export function Inbox({ theme }: SampleProps) {
           </PaintText>
         </h1>
         <p>Conversations with your project partners.</p>
+        <p className="demo-meta">Workspace / Communications</p>
       </Region>
       <InboxWorkspace theme={theme} />
     </div>

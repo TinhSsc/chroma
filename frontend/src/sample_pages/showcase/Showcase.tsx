@@ -62,11 +62,17 @@ function Example({
   const groupName = `Showcase:${name}`;
   return (
     <Region as="article" theme={theme} region={groupName} className="showcase-example">
-      <h3>
-        <span {...paint(`${groupName}:title`, { color: [2, '#13161e'] })} className="preview-paint">
-          {name}
-        </span>
-      </h3>
+      <div className="showcase-example-head">
+        <h3>
+          <span
+            {...paint(`${groupName}:title`, { color: [2, '#13161e'] })}
+            className="preview-paint"
+          >
+            {name}
+          </span>
+        </h3>
+        <span className="showcase-state-chip">{state}</span>
+      </div>
       <fieldset
         {...paint(`${groupName}:border`, { borderColor: [3, '#7cb9d7'] })}
         aria-label={`${name} demo`}
@@ -76,10 +82,14 @@ function Example({
         className="showcase-stage preview-paint"
       >
         <Component name={name} theme={theme} variant={state} />
-        {state !== 'Default' && (
-          <p className="showcase-state-note">{contextual ? `Container: ${state}` : state}</p>
-        )}
       </fieldset>
+      <p className="showcase-state-note">
+        {state === 'Default'
+          ? 'Interactive preview'
+          : contextual
+            ? `Container state · ${state}`
+            : `Component state · ${state}`}
+      </p>
     </Region>
   );
 }
@@ -96,9 +106,15 @@ function GroupContent({
       region={`Showcase:group:${group.id}`}
       id={`showcase-${group.id}`}
       tabIndex={-1}
-      className="demo-pad"
+      className="demo-pad showcase-group"
     >
-      <h2>{group.label}</h2>
+      <div className="demo-row showcase-group-head">
+        <div>
+          <p className="demo-meta">Component group / 0{groups.indexOf(group) + 1}</p>
+          <h2>{group.label}</h2>
+        </div>
+        <span className="showcase-state-chip">{group.items.length} examples</span>
+      </div>
       <div className="showcase-grid">
         {group.items.map((name) => (
           <Example key={`${name}:${state}`} name={name} group={group} state={state} theme={theme} />
@@ -150,12 +166,24 @@ export function Showcase({
   return (
     <div className="demo-page showcase-demo">
       <Region as="header" theme={theme} region="Showcase:header" tone="ink" className="demo-pad">
+        <p className="demo-meta">Design system / Component library</p>
         <h1>
           <PaintText theme={theme} region="Showcase:header:title">
             UI Showcase
           </PaintText>
         </h1>
         <p>Try each component or compare one state across the entire palette.</p>
+        <div className="showcase-overview">
+          <span>
+            <strong>35</strong> Components
+          </span>
+          <span>
+            <strong>07</strong> Groups
+          </span>
+          <span>
+            <strong>10</strong> States
+          </span>
+        </div>
         <div className="demo-row showcase-nav">
           <StatePicker state={state} onChange={setState} />
           <nav aria-label="Component groups" className="demo-choice-row">
