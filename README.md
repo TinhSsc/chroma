@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://tinhssc.github.io/chroma/">
-    <img src="frontend/public/favicon.svg" alt="Chroma icon" width="48" height="48">
+    <img src="frontend/public/favicon.svg?v=2" alt="Chroma icon" width="48" height="48">
   </a>
 </p>
 
