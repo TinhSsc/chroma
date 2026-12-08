@@ -1,0 +1,32 @@
+# Chroma
+
+> Chroma is a free online color palette and font tester for websites. It lets anyone preview a website theme (a set of colors plus a font) live on complete sample web pages before applying that theme to a real website. Open it at https://tinhssc.github.io/chroma/ — no installation, no account, no sign-up.
+
+## What Chroma does
+
+- Builds and edits a color palette of up to 12 colors: type or paste a HEX code, pick a color from anywhere on screen, blend two neighboring colors with the + button between swatches, sort the palette by hue, or reset to the default palette.
+- Tests typography: search a large Google Fonts catalog (each font shown in its own typeface), select a font to apply it instantly, or upload your own font file (woff2, ttf, otf) to preview it in the current session.
+- Previews the theme instantly on 9 sample websites: a landing page, a blog article, a dashboard, an online store, a portfolio, a documentation page, a booking page, an inbox, and a UI component showcase. The same theme can be compared across samples, on the full page or a single section, and at desktop (1440px), tablet (768px) and mobile (390px) widths.
+- Applies a selected color directly to individual regions of the preview (headings, buttons, backgrounds) with undo.
+- Saves the working theme automatically in the browser (local storage), so reopening the page restores the same colors and font.
+- Exports the result: PNG image of the preview, static HTML, palette as CSS, a design brief file for AI tools, or copied preview details.
+- Interface languages: English (default) and Vietnamese.
+
+## Sharing a theme by link
+
+Anyone can open Chroma with a theme encoded in the URL. The opening page then shows exactly that palette and font. Format: https://tinhssc.github.io/chroma/?colors=0284c7,ffffff,0f172a,38bdf8&font=Inter — colors is a comma-separated list of HEX codes without #, in palette order; font is the font family name.
+
+Example theme (teal palette, Playfair Display): https://tinhssc.github.io/chroma/?colors=315c4c,f9f5ea,172b24,bd6c4b,e3eee6&font=Playfair+Display
+
+## Facts
+
+- Name: Chroma — Color & Font Tester
+- URL: https://tinhssc.github.io/chroma/
+- Price: free; no account or sign-up required; runs entirely in the browser
+- Source code: https://github.com/TinhSsc/chroma
+- License: MIT (https://github.com/TinhSsc/chroma/blob/main/LICENSE)
+- Category: design tool — color palette tester, font preview, website theme preview
+
+## Optional
+
+- Feedback and support: https://github.com/TinhSsc/chroma/issues

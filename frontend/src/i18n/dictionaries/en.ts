@@ -1,6 +1,6 @@
 export const en = {
   app: {
-    title: 'Chroma — Color & font tester',
+    title: 'Chroma — Test Website Colors & Fonts with Live Preview',
     subtitle: 'Color & font tester',
     resetTheme: 'Reset',
     language: 'Language',
